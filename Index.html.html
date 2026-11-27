@@ -1,0 +1,3451 @@
+<!DOCTYPE html>
+<html lang="sq" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klubi i Revistës & Bibliotekës — Shkolla 9-vjeçare "Pal Ëngjëlli", Tiranë</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF6F0',
+            cream: '#F3ECE1',
+            espresso: '#231710',
+            walnut: '#3A2518',
+            amberwood: '#B4691E',
+            goldleaf: '#D98A2B',
+            forest: '#2C3E35'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #231710;
+      background-image: radial-gradient(rgba(180, 105, 30, 0.08) 1px, transparent 0);
+      background-size: 26px 26px;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F3ECE1; }
+    ::-webkit-scrollbar-thumb { background: #B4691E; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3A2518; }
+    .editorial-shadow {
+      box-shadow: 0 14px 36px -14px rgba(35, 23, 16, 0.15), 0 4px 12px -4px rgba(35, 23, 16, 0.06);
+    }
+    .nav-pill-active {
+      background: #231710;
+      color: #FAF6F0;
+      box-shadow: 0 4px 14px rgba(35, 23, 16, 0.25);
+    }
+    .portal-sidebar-active {
+      background: linear-gradient(90deg, rgba(217, 138, 43, 0.28), rgba(217, 138, 43, 0.06));
+      border-left: 4px solid #D98A2B;
+      color: #FFFFFF;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-id-card, #printable-id-card * { visibility: visible; }
+      #printable-id-card { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amberwood selection:text-white">
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[130] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- LIGHTBOX MODAL (PHOTOS, VIDEOS & DOCUMENTS) -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[120] hidden bg-espresso/92 backdrop-blur-md flex items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="fixed top-5 right-5 w-11 h-11 rounded-2xl bg-white/10 hover:bg-amberwood text-white flex items-center justify-center text-lg transition cursor-pointer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div id="lightbox-content" class="max-w-5xl w-full max-h-[88vh] flex flex-col items-center justify-center overflow-auto rounded-3xl"></div>
+  </div>
+
+  <!-- ARTICLE / ENTRY READER MODAL -->
+  <div id="article-modal" class="fixed inset-0 z-[110] hidden bg-espresso/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-8">
+    <div class="max-w-4xl mx-auto bg-parchment border border-amberwood/25 rounded-3xl overflow-hidden editorial-shadow my-6 animate-slide-up">
+      <div id="article-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PUBLIC WEBSITE SHELL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="public-shell" class="min-h-screen flex flex-col">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-amberwood/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 gap-4">
+          <!-- Brand / Logo -->
+          <button onclick="navigatePublic('home')" class="flex items-center gap-3.5 text-left group cursor-pointer focus:outline-none">
+            <div id="header-logo-box" class="w-12 h-12 rounded-2xl bg-espresso text-goldleaf flex items-center justify-center text-xl font-serif font-bold shadow-md overflow-hidden shrink-0 border border-amberwood/30">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+              <h1 id="header-club-title" class="font-serif font-bold text-base sm:text-lg text-espresso leading-tight group-hover:text-amberwood transition">
+                Klubi i Revistës & Bibliotekës
+              </h1>
+              <p id="header-school-subtitle" class="text-xs text-walnut/80 font-medium">
+                Shkolla 9-vjeçare "Pal Ëngjëlli", Tiranë
+              </p>
+            </div>
+          </button>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div id="custom-pages-nav-wrapper" class="hidden relative">
+              <select id="custom-pages-select" onchange="if(this.value){navigatePublic('custom:'+this.value); this.value='';}" class="px-3.5 py-2.5 rounded-2xl bg-cream border border-amberwood/30 text-xs font-semibold text-espresso cursor-pointer focus:outline-none focus:border-amberwood">
+                <option value="">Faqe të Reja</option>
+              </select>
+            </div>
+
+            <button onclick="openFullScreenPortal()" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-espresso hover:bg-walnut text-parchment text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-md cursor-pointer border border-goldleaf/30">
+              <i class="fa-solid fa-feather-pointed text-goldleaf"></i>
+              <span id="portal-entry-btn-label">Portali i Redaksisë</span>
+            </button>
+
+            <button onclick="toggleMobileMenu()" class="lg:hidden w-11 h-11 rounded-2xl bg-cream border border-amberwood/25 text-espresso flex items-center justify-center cursor-pointer">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Bar -->
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5 pb-3.5 overflow-x-auto text-xs font-semibold text-walnut"></nav>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden lg:hidden bg-cream border-t border-amberwood/20 px-4 py-4">
+        <div id="mobile-nav-links" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+    </header>
+
+    <!-- MAIN PUBLIC VIEWPORT -->
+    <main id="public-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"></main>
+
+    <!-- FOOTER -->
+    <footer class="bg-espresso text-parchment/90 border-t border-amberwood/30 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+          <div class="md:col-span-5 space-y-3">
+            <div class="flex items-center gap-3">
+              <div id="footer-logo-box" class="w-10 h-10 rounded-2xl bg-amberwood/20 border border-goldleaf/40 text-goldleaf flex items-center justify-center overflow-hidden">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <div>
+                <h3 id="footer-club-name" class="font-serif font-bold text-lg text-white">Klubi i Revistës & Bibliotekës</h3>
+                <p id="footer-school-name" class="text-xs text-goldleaf">Shkolla 9-vjeçare "Pal Ëngjëlli", Tiranë</p>
+              </div>
+            </div>
+            <p id="footer-motto-text" class="text-xs text-parchment/75 leading-relaxed max-w-md">
+              Hapësira letrare, kulturore dhe shkencore e nxënësve dhe mësuesve.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 space-y-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-goldleaf">Rubrikat</h4>
+            <div class="grid grid-cols-2 gap-1.5 text-xs text-parchment/80">
+              <button onclick="navigatePublic('lajme')" class="text-left hover:text-goldleaf transition cursor-pointer">Lajme të shkollës</button>
+              <button onclick="navigatePublic('aktivitete')" class="text-left hover:text-goldleaf transition cursor-pointer">Aktivitete</button>
+              <button onclick="navigatePublic('biblioteka')" class="text-left hover:text-goldleaf transition cursor-pointer">Këndi i bibliotekës</button>
+              <button onclick="navigatePublic('kulture')" class="text-left hover:text-goldleaf transition cursor-pointer">Kulturë dhe art</button>
+              <button onclick="navigatePublic('shkence')" class="text-left hover:text-goldleaf transition cursor-pointer">Shkencë & teknologji</button>
+              <button onclick="navigatePublic('intervista')" class="text-left hover:text-goldleaf transition cursor-pointer">Intervista</button>
+              <button onclick="navigatePublic('sondazhe')" class="text-left hover:text-goldleaf transition cursor-pointer">Sondazhe & kuize</button>
+              <button onclick="navigatePublic('rreth')" class="text-left hover:text-goldleaf transition cursor-pointer">Rreth klubit & ekipit</button>
+              <button onclick="navigatePublic('kontakt')" class="text-left hover:text-goldleaf transition cursor-pointer">Kontakt & kalendar</button>
+              <button onclick="navigatePublic('propozime')" class="text-left hover:text-goldleaf transition cursor-pointer">Dërgo shkrim / Mesazh</button>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-goldleaf">Portali</h4>
+            <p class="text-xs text-parchment/75 leading-relaxed">
+              Hyrja e anëtarëve të redaksisë, bibliotekës dhe mësuesve.
+            </p>
+            <button onclick="openFullScreenPortal()" class="w-full py-2.5 px-4 rounded-2xl bg-amberwood hover:bg-goldleaf text-white font-semibold text-xs transition cursor-pointer shadow">
+              <i class="fa-solid fa-feather-pointed mr-1.5"></i>Portali i Redaksisë
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-parchment/60">
+          <p>© 2026 Shkolla 9-vjeçare "Pal Ëngjëlli", Tiranë</p>
+          <p class="text-goldleaf font-medium">Klubi i Revistës & Bibliotekës</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN PORTAL (100vw x 100vh)                                    -->
+  <!-- ===================================================================== -->
+  <div id="portal-shell" class="fixed inset-0 z-50 hidden bg-parchment overflow-y-auto"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'pal_engjelli_revista_biblioteka_v4';
+    const DEFAULT_BOOKSHELF_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#231710"/>
+            <stop offset="50%" stop-color="#3A2518"/>
+            <stop offset="100%" stop-color="#1E130C"/>
+          </linearGradient>
+          <linearGradient id="shelf" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B4691E"/>
+            <stop offset="100%" stop-color="#5E3512"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="640" fill="url(#bg)"/>
+        <g opacity="0.55">
+          <rect x="40" y="30" width="38" height="150" rx="4" fill="#8C3B2B"/>
+          <rect x="84" y="45" width="28" height="135" rx="4" fill="#2C3E35"/>
+          <rect x="118" y="25" width="44" height="155" rx="4" fill="#B4691E"/>
+          <rect x="168" y="40" width="32" height="140" rx="4" fill="#4A3222"/>
+          <rect x="206" y="35" width="40" height="145" rx="4" fill="#732C2C"/>
+          <rect x="252" y="50" width="30" height="130" rx="4" fill="#D98A2B"/>
+          <rect x="290" y="28" width="46" height="152" rx="4" fill="#2C3E35"/>
+          <rect x="342" y="42" width="34" height="138" rx="4" fill="#6E472B"/>
+          <rect x="410" y="32" width="42" height="148" rx="4" fill="#8C3B2B"/>
+          <rect x="458" y="46" width="36" height="134" rx="4" fill="#B4691E"/>
+          <rect x="500" y="26" width="48" height="154" rx="4" fill="#3A2518"/>
+          <rect x="554" y="38" width="30" height="142" rx="4" fill="#2C3E35"/>
+          <rect x="590" y="30" width="44" height="150" rx="4" fill="#732C2C"/>
+          <rect x="640" y="44" width="38" height="136" rx="4" fill="#D98A2B"/>
+          <rect x="710" y="28" width="45" height="152" rx="4" fill="#4A3222"/>
+          <rect x="762" y="40" width="35" height="140" rx="4" fill="#8C3B2B"/>
+          <rect x="804" y="34" width="42" height="146" rx="4" fill="#2C3E35"/>
+          <rect x="852" y="48" width="32" height="132" rx="4" fill="#B4691E"/>
+          <rect x="890" y="25" width="48" height="155" rx="4" fill="#6E472B"/>
+          <rect x="944" y="38" width="36" height="142" rx="4" fill="#732C2C"/>
+          <rect x="1010" y="30" width="40" height="150" rx="4" fill="#2C3E35"/>
+          <rect x="1056" y="44" width="34" height="136" rx="4" fill="#D98A2B"/>
+          <rect x="1096" y="28" width="46" height="152" rx="4" fill="#8C3B2B"/>
+          <rect x="1148" y="42" width="32" height="138" rx="4" fill="#4A3222"/>
+          <rect x="1186" y="32" width="44" height="148" rx="4" fill="#B4691E"/>
+          <rect x="1236" y="46" width="38" height="134" rx="4" fill="#2C3E35"/>
+          <rect x="1280" y="30" width="42" height="150" rx="4" fill="#732C2C"/>
+          <rect x="1328" y="40" width="48" height="140" rx="4" fill="#6E472B"/>
+        </g>
+        <rect x="0" y="180" width="1440" height="16" fill="url(#shelf)"/>
+        <g opacity="0.5" transform="translate(0, 205)">
+          <rect x="55" y="35" width="42" height="145" rx="4" fill="#2C3E35"/>
+          <rect x="104" y="25" width="36" height="155" rx="4" fill="#B4691E"/>
+          <rect x="146" y="42" width="44" height="138" rx="4" fill="#732C2C"/>
+          <rect x="196" y="30" width="32" height="150" rx="4" fill="#D98A2B"/>
+          <rect x="234" y="46" width="40" height="134" rx="4" fill="#4A3222"/>
+          <rect x="280" y="28" width="46" height="152" rx="4" fill="#8C3B2B"/>
+          <rect x="360" y="34" width="38" height="146" rx="4" fill="#6E472B"/>
+          <rect x="404" y="44" width="34" height="136" rx="4" fill="#2C3E35"/>
+          <rect x="444" y="26" width="48" height="154" rx="4" fill="#B4691E"/>
+          <rect x="498" y="38" width="32" height="142" rx="4" fill="#732C2C"/>
+          <rect x="536" y="30" width="44" height="150" rx="4" fill="#3A2518"/>
+          <rect x="586" y="46" width="36" height="134" rx="4" fill="#D98A2B"/>
+          <rect x="660" y="28" width="45" height="152" rx="4" fill="#8C3B2B"/>
+          <rect x="712" y="40" width="35" height="140" rx="4" fill="#2C3E35"/>
+          <rect x="754" y="32" width="42" height="148" rx="4" fill="#4A3222"/>
+          <rect x="802" y="48" width="34" height="132" rx="4" fill="#B4691E"/>
+          <rect x="842" y="26" width="48" height="154" rx="4" fill="#732C2C"/>
+          <rect x="930" y="34" width="40" height="146" rx="4" fill="#6E472B"/>
+          <rect x="976" y="44" width="36" height="136" rx="4" fill="#D98A2B"/>
+          <rect x="1018" y="28" width="46" height="152" rx="4" fill="#2C3E35"/>
+          <rect x="1070" y="40" width="32" height="140" rx="4" fill="#8C3B2B"/>
+          <rect x="1108" y="32" width="44" height="148" rx="4" fill="#B4691E"/>
+          <rect x="1158" y="46" width="38" height="134" rx="4" fill="#4A3222"/>
+          <rect x="1202" y="28" width="45" height="152" rx="4" fill="#732C2C"/>
+          <rect x="1254" y="38" width="48" height="142" rx="4" fill="#2C3E35"/>
+        </g>
+        <rect x="0" y="385" width="1440" height="16" fill="url(#shelf)"/>
+        <g opacity="0.45" transform="translate(0, 410)">
+          <rect x="45" y="30" width="44" height="165" rx="4" fill="#732C2C"/>
+          <rect x="96" y="45" width="34" height="150" rx="4" fill="#D98A2B"/>
+          <rect x="136" y="28" width="48" height="167" rx="4" fill="#2C3E35"/>
+          <rect x="190" y="40" width="38" height="155" rx="4" fill="#4A3222"/>
+          <rect x="234" y="32" width="42" height="163" rx="4" fill="#B4691E"/>
+          <rect x="310" y="36" width="40" height="159" rx="4" fill="#8C3B2B"/>
+          <rect x="356" y="48" width="32" height="147" rx="4" fill="#6E472B"/>
+          <rect x="394" y="28" width="46" height="167" rx="4" fill="#2C3E35"/>
+          <rect x="446" y="42" width="36" height="153" rx="4" fill="#732C2C"/>
+          <rect x="488" y="30" width="44" height="165" rx="4" fill="#D98A2B"/>
+          <rect x="570" y="34" width="45" height="161" rx="4" fill="#4A3222"/>
+          <rect x="622" y="44" width="35" height="151" rx="4" fill="#B4691E"/>
+          <rect x="664" y="28" width="48" height="167" rx="4" fill="#8C3B2B"/>
+          <rect x="718" y="40" width="34" height="155" rx="4" fill="#2C3E35"/>
+          <rect x="758" y="32" width="42" height="163" rx="4" fill="#6E472B"/>
+          <rect x="840" y="36" width="40" height="159" rx="4" fill="#732C2C"/>
+          <rect x="886" y="46" width="36" height="149" rx="4" fill="#D98A2B"/>
+          <rect x="928" y="28" width="46" height="167" rx="4" fill="#2C3E35"/>
+          <rect x="980" y="42" width="38" height="153" rx="4" fill="#B4691E"/>
+          <rect x="1024" y="30" width="44" height="165" rx="4" fill="#4A3222"/>
+          <rect x="1110" y="34" width="45" height="161" rx="4" fill="#8C3B2B"/>
+          <rect x="1162" y="44" width="35" height="151" rx="4" fill="#2C3E35"/>
+          <rect x="1204" y="28" width="48" height="167" rx="4" fill="#732C2C"/>
+          <rect x="1258" y="40" width="42" height="155" rx="4" fill="#D98A2B"/>
+          <rect x="1306" y="32" width="46" height="163" rx="4" fill="#6E472B"/>
+        </g>
+        <rect x="0" y="605" width="1440" height="18" fill="url(#shelf)"/>
+      </svg>
+    `);
+
+    const DEFAULT_STATE = {
+      settings: {
+        schoolName: 'Shkolla 9-vjeçare "Pal Ëngjëlli", Tiranë',
+        clubName: 'Klubi i Revistës & Bibliotekës',
+        logoUrl: '',
+        heroBannerUrl: DEFAULT_BOOKSHELF_SVG,
+        heroBadge: 'Revista & Biblioteka e Shkollës',
+        heroTitle: 'Zëri i Nxënësve, Arti i Fjalës dhe Bota e Librave',
+        heroSubtitle: 'Hapësira digjitale e Klubit të Revistës dhe Bibliotekës pranë Shkollës 9-vjeçare "Pal Ëngjëlli", Tiranë.',
+        footerMotto: 'Hapësira letrare, kulturore dhe shkencore e nxënësve dhe mësuesve.',
+        aboutMission: '',
+        aboutSchedule: '',
+        aboutLocation: '',
+        contactEmail: '',
+        contactPhone: '',
+        contactAddress: 'Shkolla 9-vjeçare "Pal Ëngjëlli", Tiranë'
+      },
+      classes: ['Klasa 6A', 'Klasa 6B', 'Klasa 7', 'Klasa 8A', 'Klasa 8B', 'Klasa 9'],
+      members: [],
+      posts: [],
+      customPages: [],
+      polls: [],
+      quizzes: [],
+      calendarEvents: [],
+      trackedMessages: [],
+      contactMessages: [],
+      libraryLoans: [],
+      studentNotes: {},
+      studentTasks: {}
+    };
+
+    let appState = loadState();
+    let currentPublicView = 'home';
+    let portalSession = null; // { role: 'moderator' | 'staff' | 'student', user: {...} }
+    let portalTab = 'overview';
+    let editingPostId = null;
+    let draftMedia = [];
+    let draftDocs = [];
+    let draftPageMedia = [];
+    let draftPageDocs = [];
+    let draftPageBlocks = [];
+    let draftQuizQuestions = [];
+    let draftPollQuestions = [];
+    let votedPollQuestions = {};
+    let quizUserSelections = {};
+    let lastGeneratedTrackingCode = '';
+    let lookupTrackingResult = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Hapësira e ruajtjes lokale është plot. Eksportoni një kopje JSON.', 'error');
+      }
+    }
+
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function generateTrackingCode() {
+      const num = Math.floor(100000 + Math.random() * 900000);
+      return 'MSG-' + num;
+    }
+
+    function generateCardNumber() {
+      const yr = new Date().getFullYear();
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `PE-${yr}-${num}`;
+    }
+
+    function formatDateSq(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('sq-AL', { day: '2-digit', month: 'long', year: 'numeric' });
+      } catch {
+        return iso;
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-forest text-white border-goldleaf/40',
+        error: 'bg-red-900 text-white border-red-400/40',
+        info: 'bg-espresso text-parchment border-goldleaf/40'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold flex items-center gap-2.5 animate-slide-up ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-goldleaf' : type === 'error' ? 'fa-circle-exclamation text-red-300' : 'fa-feather text-goldleaf'}"></i><span>${esc(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Kodi u kopjua: ' + text, 'success');
+      } catch {
+        showToast('Kodi: ' + text, 'info');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // -------------------------------------------------------------------------
+    // FILE READING HELPERS
+    // -------------------------------------------------------------------------
+    function readFilesAsDataUrls(fileList) {
+      const files = Array.from(fileList || []);
+      return Promise.all(
+        files.map(file => new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve({
+            id: uid('file'),
+            name: file.name,
+            type: file.type || 'application/octet-stream',
+            size: file.size,
+            url: reader.result
+          });
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        }))
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // NAVIGATION & BRANDING SYNC
+    // -------------------------------------------------------------------------
+    const NAV_ITEMS = [
+      { id: 'home', label: 'Kryefaqja', icon: 'fa-house' },
+      { id: 'lajme', label: 'Lajme të shkollës', icon: 'fa-newspaper' },
+      { id: 'aktivitete', label: 'Aktivitete', icon: 'fa-calendar-check' },
+      { id: 'biblioteka', label: 'Këndi i bibliotekës', icon: 'fa-book-bookmark' },
+      { id: 'kulture', label: 'Kulturë dhe art', icon: 'fa-palette' },
+      { id: 'shkence', label: 'Shkencë & teknologji', icon: 'fa-flask' },
+      { id: 'intervista', label: 'Intervista', icon: 'fa-microphone-lines' },
+      { id: 'sondazhe', label: 'Sondazhe & kuize', icon: 'fa-square-poll-vertical' },
+      { id: 'rreth', label: 'Rreth klubit & ekipit', icon: 'fa-users' },
+      { id: 'kontakt', label: 'Kontakt & kalendar', icon: 'fa-envelope-open-text' },
+      { id: 'propozime', label: 'Dërgo shkrim / Mesazh', icon: 'fa-comments' }
+    ];
+
+    function syncPublicBranding() {
+      const s = appState.settings;
+      document.getElementById('header-club-title').textContent = s.clubName;
+      document.getElementById('header-school-subtitle').textContent = s.schoolName;
+      document.getElementById('footer-club-name').textContent = s.clubName;
+      document.getElementById('footer-school-name').textContent = s.schoolName;
+      document.getElementById('footer-motto-text').textContent = s.footerMotto;
+
+      const logoHtml = s.logoUrl
+        ? `<img src="${esc(s.logoUrl)}" alt="Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-book-open\\'></i>'" />`
+        : `<i class="fa-solid fa-book-open"></i>`;
+      document.getElementById('header-logo-box').innerHTML = logoHtml;
+      document.getElementById('footer-logo-box').innerHTML = logoHtml;
+
+      const btnLabel = document.getElementById('portal-entry-btn-label');
+      btnLabel.textContent = portalSession ? portalSession.user.name : 'Portali i Redaksisë';
+
+      renderPublicNavigation();
+    }
+
+    function renderPublicNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileLinks = document.getElementById('mobile-nav-links');
+
+      const allNav = [
+        ...NAV_ITEMS,
+        ...appState.customPages.map(p => ({ id: 'custom:' + p.id, label: p.title, icon: 'fa-bookmark' }))
+      ];
+
+      desktopNav.innerHTML = allNav.map(item => {
+        const active = currentPublicView === item.id;
+        return `
+          <button onclick="navigatePublic('${esc(item.id)}')" class="px-3 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${active ? 'nav-pill-active' : 'hover:bg-cream text-walnut'}">
+            <i class="fa-solid ${item.icon} text-[11px] ${active ? 'text-goldleaf' : 'text-amberwood'}"></i>
+            <span>${esc(item.label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      mobileLinks.innerHTML = allNav.map(item => {
+        const active = currentPublicView === item.id;
+        return `
+          <button onclick="navigatePublic('${esc(item.id)}'); toggleMobileMenu(false);" class="px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center gap-2 cursor-pointer ${active ? 'nav-pill-active' : 'bg-parchment text-espresso border border-amberwood/20'}">
+            <i class="fa-solid ${item.icon} ${active ? 'text-goldleaf' : 'text-amberwood'}"></i>
+            <span class="truncate">${esc(item.label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const customWrapper = document.getElementById('custom-pages-nav-wrapper');
+      const customSelect = document.getElementById('custom-pages-select');
+      if (appState.customPages.length > 0) {
+        customWrapper.classList.remove('hidden');
+        customSelect.innerHTML = `<option value="">Faqe të Reja (${appState.customPages.length})</option>` +
+          appState.customPages.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('');
+      } else {
+        customWrapper.classList.add('hidden');
+      }
+    }
+
+    function toggleMobileMenu(force) {
+      const m = document.getElementById('mobile-nav');
+      if (typeof force === 'boolean') m.classList.toggle('hidden', !force);
+      else m.classList.toggle('hidden');
+    }
+
+    function navigatePublic(view) {
+      currentPublicView = view;
+      renderPublicNavigation();
+      renderPublicMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------------------
+    // SHARED UI HELPERS
+    // -------------------------------------------------------------------------
+    function renderCleanEmptyState(icon = 'fa-book-open', message = 'Nuk ka publikime ende.') {
+      return `
+        <div class="rounded-3xl bg-cream/70 border border-amberwood/20 p-10 sm:p-14 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-parchment border border-amberwood/25 text-amberwood flex items-center justify-center text-xl mx-auto mb-3 shadow-sm">
+            <i class="fa-solid ${icon}"></i>
+          </div>
+          <p class="font-serif text-lg text-walnut">${esc(message)}</p>
+        </div>
+      `;
+    }
+
+    function getSectionLabel(sec) {
+      const map = {
+        lajme: 'Lajme të shkollës',
+        aktivitete: 'Aktivitete',
+        biblioteka: 'Këndi i bibliotekës',
+        kulture: 'Kulturë dhe art',
+        shkence: 'Shkencë & teknologji',
+        intervista: 'Intervista'
+      };
+      if (sec && sec.startsWith('custom:')) {
+        const cp = appState.customPages.find(p => 'custom:' + p.id === sec);
+        return cp ? cp.title : 'Faqe';
+      }
+      return map[sec] || sec || 'Revistë';
+    }
+
+    function renderEditorialCard(post) {
+      const cover = (post.media && post.media.length > 0 && !(post.media[0].type || '').startsWith('video/'))
+        ? post.media[0].url
+        : '';
+      const mediaCount = (post.media || []).length;
+      const docCount = (post.documents || []).length;
+
+      return `
+        <article onclick="openArticleModal('${esc(post.id)}')" class="group bg-white rounded-3xl border border-amberwood/20 overflow-hidden editorial-shadow hover:-translate-y-1 transition duration-300 flex flex-col cursor-pointer">
+          <div class="relative h-52 bg-walnut overflow-hidden">
+            ${cover ? `
+              <img src="${esc(cover)}" alt="${esc(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'" />
+            ` : `
+              <div class="w-full h-full bg-gradient-to-br from-espresso via-walnut to-forest flex items-center justify-center text-goldleaf/50 text-4xl">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+            `}
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent"></div>
+            <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
+              <span class="px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-sm text-goldleaf text-[11px] font-semibold border border-goldleaf/30">
+                ${esc(getSectionLabel(post.section))}
+              </span>
+              ${post.isBookOfMonth ? `
+                <span class="px-3 py-1 rounded-full bg-amberwood text-white text-[11px] font-bold shadow">
+                  <i class="fa-solid fa-star mr-1"></i>Libri i Muajit
+                </span>
+              ` : ''}
+            </div>
+            ${(mediaCount > 0 || docCount > 0) ? `
+              <div class="absolute bottom-3 right-3 flex items-center gap-1.5 text-[11px] font-semibold text-parchment">
+                ${mediaCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-espresso/80 backdrop-blur-sm"><i class="fa-solid fa-images mr-1 text-goldleaf"></i>${mediaCount}</span>` : ''}
+                ${docCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-espresso/80 backdrop-blur-sm"><i class="fa-solid fa-file-lines mr-1 text-goldleaf"></i>${docCount}</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              ${post.subCategory ? `<span class="text-[11px] font-bold uppercase tracking-wider text-amberwood">${esc(post.subCategory)}</span>` : ''}
+              <h3 class="font-serif font-bold text-xl text-espresso group-hover:text-amberwood transition line-clamp-2">
+                ${esc(post.title)}
+              </h3>
+              <p class="text-xs text-walnut/80 leading-relaxed line-clamp-3">
+                ${esc(post.summary || post.content || '')}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-cream flex items-center justify-between text-[11px] text-walnut/70">
+              <span class="font-semibold text-espresso">${esc(post.author || 'Redaksia')}</span>
+              <span>${esc(formatDateSq(post.createdAt))}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function openArticleModal(postId) {
+      const post = appState.posts.find(p => p.id === postId);
+      if (!post) return;
+      const modal = document.getElementById('article-modal');
+      const body = document.getElementById('article-modal-body');
+
+      const mediaHtml = (post.media && post.media.length > 0) ? `
+        <div class="space-y-3 pt-4 border-t border-amberwood/20">
+          <h4 class="font-serif font-bold text-lg text-espresso">Galeria</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            ${post.media.map(m => {
+              const isVid = (m.type || '').startsWith('video/') || /\.(mp4|webm|ogg)$/i.test(m.name || m.url);
+              return `
+                <div onclick="openLightbox('${esc(m.url)}', '${isVid ? 'video' : 'image'}', '${esc(m.name || '')}')" class="group relative h-44 rounded-2xl overflow-hidden bg-espresso cursor-pointer border border-amberwood/20">
+                  ${isVid ? `
+                    <video src="${esc(m.url)}" class="w-full h-full object-cover opacity-80"></video>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <div class="w-12 h-12 rounded-full bg-amberwood text-white flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-play ml-0.5"></i>
+                      </div>
+                    </div>
+                  ` : `
+                    <img src="${esc(m.url)}" alt="${esc(m.name || '')}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const docsHtml = (post.documents && post.documents.length > 0) ? `
+        <div class="space-y-3 pt-4 border-t border-amberwood/20">
+          <h4 class="font-serif font-bold text-lg text-espresso">Dokumente</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${post.documents.map(d => `
+              <a href="${esc(d.url)}" download="${esc(d.name || 'dokument')}" target="_blank" rel="noopener" class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-cream hover:bg-amberwood/15 border border-amberwood/25 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-espresso text-goldleaf flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-espresso truncate">${esc(d.name || 'Dokument')}</p>
+                    <p class="text-[11px] text-walnut/70">Shkarko / Hap</p>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-amberwood"></i>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div class="p-6 sm:p-10 space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-espresso text-goldleaf text-xs font-semibold">
+                  ${esc(getSectionLabel(post.section))}
+                </span>
+                ${post.subCategory ? `<span class="px-3 py-1 rounded-full bg-cream text-walnut text-xs font-semibold">${esc(post.subCategory)}</span>` : ''}
+                ${post.isBookOfMonth ? `<span class="px-3 py-1 rounded-full bg-amberwood text-white text-xs font-bold"><i class="fa-solid fa-star mr-1"></i>Libri i Muajit</span>` : ''}
+              </div>
+              <h2 class="font-serif font-bold text-2xl sm:text-4xl text-espresso leading-tight">${esc(post.title)}</h2>
+              <div class="flex flex-wrap items-center gap-3 text-xs text-walnut/80 pt-1">
+                <span><i class="fa-solid fa-user-pen text-amberwood mr-1"></i>${esc(post.author || 'Redaksia')}</span>
+                ${post.authorClass ? `<span>• ${esc(post.authorClass)}</span>` : ''}
+                <span>• ${esc(formatDateSq(post.createdAt))}</span>
+              </div>
+            </div>
+            <button onclick="closeArticleModal()" class="w-10 h-10 rounded-2xl bg-cream hover:bg-espresso hover:text-white text-espresso flex items-center justify-center shrink-0 transition cursor-pointer">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          ${post.bookAuthor ? `
+            <div class="p-4 rounded-2xl bg-cream border border-amberwood/25 flex items-center gap-3 text-xs">
+              <i class="fa-solid fa-book text-amberwood text-lg"></i>
+              <div>
+                <span class="text-walnut/70">Autori i Librit:</span>
+                <strong class="text-espresso ml-1">${esc(post.bookAuthor)}</strong>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="prose max-w-none text-sm sm:text-base text-espresso/90 leading-relaxed whitespace-pre-line">
+            ${esc(post.content || post.summary || '')}
+          </div>
+
+          ${mediaHtml}
+          ${docsHtml}
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('article-modal').classList.add('hidden');
+    }
+
+    function openLightbox(url, type, title) {
+      const modal = document.getElementById('lightbox-modal');
+      const content = document.getElementById('lightbox-content');
+      if (type === 'video') {
+        content.innerHTML = `<video src="${esc(url)}" controls autoplay class="max-h-[82vh] w-auto rounded-2xl shadow-2xl"></video>`;
+      } else {
+        content.innerHTML = `<img src="${esc(url)}" alt="${esc(title)}" class="max-h-[82vh] w-auto object-contain rounded-2xl shadow-2xl" />`;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.getElementById('lightbox-content').innerHTML = '';
+    }
+
+    // -------------------------------------------------------------------------
+    // PUBLIC VIEWS RENDERER
+    // -------------------------------------------------------------------------
+    function renderPublicMain() {
+      const main = document.getElementById('public-main');
+      if (currentPublicView === 'home') {
+        main.innerHTML = renderHomeView();
+      } else if (currentPublicView === 'aktivitete') {
+        main.innerHTML = renderSectionView('aktivitete', 'Aktivitete', 'Veprimtaritë kulturore, letrare dhe shkencore të shkollës.', 'fa-calendar-check');
+      } else if (currentPublicView === 'lajme') {
+        main.innerHTML = renderSectionView('lajme', 'Lajme të shkollës', 'Njoftime, gara, ekskursione dhe sukseset e nxënësve.', 'fa-newspaper');
+      } else if (currentPublicView === 'biblioteka') {
+        main.innerHTML = renderLibraryView();
+      } else if (currentPublicView === 'kulture') {
+        main.innerHTML = renderSectionView('kulture', 'Kulturë dhe art', 'Poezi, tregime të shkurtra, vizatime, fotografi dhe recensione.', 'fa-palette');
+      } else if (currentPublicView === 'shkence') {
+        main.innerHTML = renderSectionView('shkence', 'Shkencë dhe teknologji', 'Kuriozitete, eksperimente, mjedisi dhe mjete digjitale.', 'fa-flask');
+      } else if (currentPublicView === 'intervista') {
+        main.innerHTML = renderSectionView('intervista', 'Intervista', 'Bashkëbisedime me mësues, drejtorin, bibliotekarin, nxënës dhe mysafirë.', 'fa-microphone-lines');
+      } else if (currentPublicView === 'sondazhe') {
+        main.innerHTML = renderPollsAndQuizzesView();
+      } else if (currentPublicView === 'rreth') {
+        main.innerHTML = renderAboutAndTeamView();
+      } else if (currentPublicView === 'kontakt') {
+        main.innerHTML = renderContactAndCalendarView();
+      } else if (currentPublicView === 'propozime') {
+        main.innerHTML = renderFeedbackAndTrackingView();
+      } else if (currentPublicView.startsWith('custom:')) {
+        const pageId = currentPublicView.slice(7);
+        main.innerHTML = renderCustomPageView(pageId);
+      } else {
+        main.innerHTML = renderHomeView();
+      }
+    }
+
+    // 1. LARGE EDITORIAL HOMEPAGE
+    function renderHomeView() {
+      const s = appState.settings;
+      const recentPosts = [...appState.posts].reverse().slice(0, 6);
+      const bookOfMonth = [...appState.posts].reverse().find(p => p.section === 'biblioteka' && p.isBookOfMonth);
+
+      const quickSections = [
+        { id: 'lajme', title: 'Lajme të shkollës', desc: 'Njoftime, gara, ekskursione & suksese', icon: 'fa-newspaper' },
+        { id: 'aktivitete', title: 'Aktivitete', desc: 'Veprimtaritë dhe projektet e klubit', icon: 'fa-calendar-check' },
+        { id: 'biblioteka', title: 'Këndi i bibliotekës', desc: 'Rekomandime, libra të rinj & Libri i Muajit', icon: 'fa-book-bookmark' },
+        { id: 'kulture', title: 'Kulturë dhe art', desc: 'Poezi, tregime, vizatime & fotografi', icon: 'fa-palette' },
+        { id: 'shkence', title: 'Shkencë & teknologji', desc: 'Kuriozitete, eksperimente & mjedisi', icon: 'fa-flask' },
+        { id: 'intervista', title: 'Intervista', desc: 'Pyetje-përgjigje me mësues & nxënës', icon: 'fa-microphone-lines' }
+      ];
+
+      return `
+        <div class="space-y-14 animate-slide-up">
+          <!-- HERO BANNER -->
+          <section class="relative rounded-[2.25rem] overflow-hidden editorial-shadow border border-amberwood/30 min-h-[450px] sm:min-h-[520px] flex items-end bg-espresso">
+            <img
+              src="${esc(s.heroBannerUrl || DEFAULT_BOOKSHELF_SVG)}"
+              alt="Biblioteka"
+              class="absolute inset-0 w-full h-full object-cover object-center"
+              onerror="this.src='${DEFAULT_BOOKSHELF_SVG}'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/75 to-espresso/30"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/55 to-transparent"></div>
+
+            <div class="relative z-10 w-full p-7 sm:p-12 lg:p-16 max-w-3xl space-y-5">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberwood/25 border border-goldleaf/40 backdrop-blur-md text-goldleaf text-xs font-semibold">
+                <i class="fa-solid fa-book-open"></i>
+                <span>${esc(s.heroBadge)}</span>
+              </span>
+
+              <h2 class="font-serif font-bold text-3xl sm:text-5xl lg:text-[3.5rem] text-parchment leading-[1.12] tracking-tight">
+                ${esc(s.heroTitle)}
+              </h2>
+
+              <p class="text-sm sm:text-base text-parchment/85 leading-relaxed max-w-2xl">
+                ${esc(s.heroSubtitle)}
+              </p>
+
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button onclick="navigatePublic('biblioteka')" class="px-6 py-3.5 rounded-2xl bg-amberwood hover:bg-goldleaf text-white font-semibold text-xs sm:text-sm transition shadow-lg cursor-pointer">
+                  <i class="fa-solid fa-book-bookmark mr-2"></i>Këndi i Bibliotekës
+                </button>
+                <button onclick="navigatePublic('propozime')" class="px-6 py-3.5 rounded-2xl bg-parchment/15 hover:bg-parchment/25 backdrop-blur-md border border-parchment/30 text-parchment font-semibold text-xs sm:text-sm transition cursor-pointer">
+                  <i class="fa-solid fa-pen-nib mr-2 text-goldleaf"></i>Dërgo Shkrim / Mesazh
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- RUBRIKAT E REVISTËS -->
+          <section class="space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amberwood">Pasqyra</span>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl text-espresso mt-0.5">Rubrikat e Revistës</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${quickSections.map(sec => `
+                <button onclick="navigatePublic('${sec.id}')" class="group text-left p-6 rounded-3xl bg-white hover:bg-espresso border border-amberwood/20 editorial-shadow transition duration-300 flex items-start gap-4 cursor-pointer">
+                  <div class="w-12 h-12 rounded-2xl bg-cream group-hover:bg-amberwood text-amberwood group-hover:text-white flex items-center justify-center text-lg shrink-0 transition">
+                    <i class="fa-solid ${sec.icon}"></i>
+                  </div>
+                  <div class="space-y-1">
+                    <h4 class="font-serif font-bold text-lg text-espresso group-hover:text-parchment transition">${esc(sec.title)}</h4>
+                    <p class="text-xs text-walnut/75 group-hover:text-parchment/75 transition">${esc(sec.desc)}</p>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- CUSTOM PAGES SHOWCASE (WHEN CREATED) -->
+          ${appState.customPages.length > 0 ? `
+            <section class="space-y-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-amberwood">Seksione të Shtuara</span>
+                <h3 class="font-serif font-bold text-2xl sm:text-3xl text-espresso mt-0.5">Faqet e Klubit</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${appState.customPages.map(cp => `
+                  <div onclick="navigatePublic('custom:${esc(cp.id)}')" class="group rounded-3xl bg-white border border-amberwood/20 overflow-hidden editorial-shadow cursor-pointer hover:-translate-y-1 transition flex flex-col">
+                    <div class="h-44 bg-espresso overflow-hidden relative">
+                      ${cp.bannerUrl
+                        ? `<img src="${esc(cp.bannerUrl)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
+                        : `<div class="w-full h-full bg-gradient-to-br from-espresso to-walnut flex items-center justify-center text-goldleaf/50 text-4xl"><i class="fa-solid fa-bookmark"></i></div>`}
+                      <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent"></div>
+                      <span class="absolute bottom-3 left-4 text-xs font-semibold text-goldleaf">${esc(cp.badge || 'Faqe e Re')}</span>
+                    </div>
+                    <div class="p-6 space-y-2 flex-1">
+                      <h4 class="font-serif font-bold text-xl text-espresso group-hover:text-amberwood transition">${esc(cp.title)}</h4>
+                      ${cp.description ? `<p class="text-xs text-walnut/80 line-clamp-2 leading-relaxed">${esc(cp.description)}</p>` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- LIBRI I MUAJIT SPOTLIGHT -->
+          ${bookOfMonth ? `
+            <section class="rounded-[2rem] bg-forest text-parchment p-7 sm:p-10 editorial-shadow border border-goldleaf/30">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-3">
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amberwood text-white text-xs font-bold">
+                    <i class="fa-solid fa-star"></i> Libri i Muajit
+                  </span>
+                  <h3 class="font-serif font-bold text-2xl sm:text-4xl text-white">${esc(bookOfMonth.title)}</h3>
+                  ${bookOfMonth.bookAuthor ? `<p class="text-sm text-goldleaf font-semibold">Nga ${esc(bookOfMonth.bookAuthor)}</p>` : ''}
+                  <p class="text-xs sm:text-sm text-parchment/85 leading-relaxed line-clamp-3">${esc(bookOfMonth.summary || bookOfMonth.content)}</p>
+                  <div class="pt-2">
+                    <button onclick="openArticleModal('${esc(bookOfMonth.id)}')" class="px-5 py-2.5 rounded-2xl bg-parchment text-espresso hover:bg-goldleaf hover:text-white font-semibold text-xs transition cursor-pointer">
+                      Lexo më shumë
+                    </button>
+                  </div>
+                </div>
+                ${(bookOfMonth.media && bookOfMonth.media[0]) ? `
+                  <div class="lg:col-span-4">
+                    <img src="${esc(bookOfMonth.media[0].url)}" alt="${esc(bookOfMonth.title)}" class="w-full h-60 object-cover rounded-2xl border border-goldleaf/30 shadow-lg" />
+                  </div>
+                ` : ''}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- PUBLIKIMET E FUNDIT -->
+          <section class="space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amberwood">Numri Aktual</span>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl text-espresso mt-0.5">Publikimet e Fundit</h3>
+            </div>
+
+            ${recentPosts.length > 0 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${recentPosts.map(renderEditorialCard).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-feather-pointed', 'Nuk ka publikime ende.')}
+          </section>
+
+          <!-- REDAKSIA & EKIPI SHOWCASE ON HOMEPAGE -->
+          <section class="space-y-5">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-amberwood">Ekipi Ynë</span>
+                <h3 class="font-serif font-bold text-2xl sm:text-3xl text-espresso mt-0.5">Redaksia & Biblioteka</h3>
+              </div>
+              <button onclick="navigatePublic('rreth')" class="text-xs font-bold text-amberwood hover:text-espresso transition cursor-pointer">
+                Shiko të gjithë <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+
+            ${appState.members.length > 0 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                ${appState.members.slice(0, 8).map(m => `
+                  <div class="bg-white rounded-3xl border border-amberwood/20 p-6 text-center editorial-shadow space-y-2.5">
+                    <div class="w-20 h-20 rounded-2xl bg-espresso text-goldleaf flex items-center justify-center font-serif font-bold text-2xl mx-auto overflow-hidden border border-amberwood/30">
+                      ${m.photoUrl ? `<img src="${esc(m.photoUrl)}" class="w-full h-full object-cover" />` : esc(m.name.charAt(0).toUpperCase())}
+                    </div>
+                    <div>
+                      <h4 class="font-serif font-bold text-lg text-espresso">${esc(m.name)}</h4>
+                      <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-cream text-amberwood text-xs font-bold">${esc(m.role)}</span>
+                    </div>
+                    ${m.studentClass ? `<p class="text-xs text-walnut/75">${esc(m.studentClass)}</p>` : ''}
+                    ${m.bio ? `<p class="text-xs text-walnut/80 line-clamp-2">${esc(m.bio)}</p>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-users', 'Nuk ka anëtarë të regjistruar ende.')}
+          </section>
+
+          <!-- QUICK INTERACTION STRIP -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div onclick="navigatePublic('sondazhe')" class="p-6 rounded-3xl bg-cream border border-amberwood/25 hover:border-amberwood transition cursor-pointer space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-espresso text-goldleaf flex items-center justify-center">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+              </div>
+              <h4 class="font-serif font-bold text-lg text-espresso">Sondazhe & Kuize</h4>
+              <p class="text-xs text-walnut/80">Voto temën e radhës dhe provo kuizet letrare.</p>
+            </div>
+
+            <div onclick="navigatePublic('propozime')" class="p-6 rounded-3xl bg-cream border border-amberwood/25 hover:border-amberwood transition cursor-pointer space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-espresso text-goldleaf flex items-center justify-center">
+                <i class="fa-solid fa-comments"></i>
+              </div>
+              <h4 class="font-serif font-bold text-lg text-espresso">Dërgo Shkrim & Gjurmo Kodin</h4>
+              <p class="text-xs text-walnut/80">Dërgo shkrime, propozime ose ankesa dhe ndiq statusin me kodin tënd.</p>
+            </div>
+
+            <div onclick="navigatePublic('kontakt')" class="p-6 rounded-3xl bg-cream border border-amberwood/25 hover:border-amberwood transition cursor-pointer space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-espresso text-goldleaf flex items-center justify-center">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <h4 class="font-serif font-bold text-lg text-espresso">Kalendari i Afateve</h4>
+              <p class="text-xs text-walnut/80">Datat e dorëzimit të shkrimeve dhe botimeve të reja.</p>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // 2. GENERIC SECTION VIEW
+    function renderSectionView(sectionKey, title, subtitle, icon) {
+      const items = [...appState.posts].reverse().filter(p => p.section === sectionKey);
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <div class="rounded-[2rem] bg-espresso text-parchment p-7 sm:p-10 editorial-shadow border border-amberwood/30 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-amberwood text-white flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid ${icon}"></i>
+            </div>
+            <div>
+              <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white">${esc(title)}</h2>
+              <p class="text-xs sm:text-sm text-parchment/80 mt-1">${esc(subtitle)}</p>
+            </div>
+          </div>
+
+          ${items.length > 0 ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${items.map(renderEditorialCard).join('')}
+            </div>
+          ` : renderCleanEmptyState(icon, 'Nuk ka publikime ende.')}
+        </div>
+      `;
+    }
+
+    // 3. LIBRARY VIEW
+    function renderLibraryView() {
+      const allLib = [...appState.posts].reverse().filter(p => p.section === 'biblioteka');
+      const bookOfMonth = allLib.find(p => p.isBookOfMonth);
+      const otherBooks = allLib.filter(p => !bookOfMonth || p.id !== bookOfMonth.id);
+
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <div class="rounded-[2rem] bg-espresso text-parchment p-7 sm:p-10 editorial-shadow border border-amberwood/30 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-amberwood text-white flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </div>
+            <div>
+              <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white">Këndi i Bibliotekës</h2>
+              <p class="text-xs sm:text-sm text-parchment/80 mt-1">Rekomandime librash, libra të rinj në raft dhe "Libri i Muajit".</p>
+            </div>
+          </div>
+
+          ${bookOfMonth ? `
+            <div class="rounded-[2rem] bg-forest text-parchment p-7 sm:p-10 editorial-shadow border border-goldleaf/30">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-3">
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amberwood text-white text-xs font-bold">
+                    <i class="fa-solid fa-star"></i> Libri i Muajit
+                  </span>
+                  <h3 class="font-serif font-bold text-2xl sm:text-4xl text-white">${esc(bookOfMonth.title)}</h3>
+                  ${bookOfMonth.bookAuthor ? `<p class="text-sm text-goldleaf font-semibold">Autori: ${esc(bookOfMonth.bookAuthor)}</p>` : ''}
+                  <p class="text-xs sm:text-sm text-parchment/85 leading-relaxed">${esc(bookOfMonth.summary || bookOfMonth.content)}</p>
+                  <button onclick="openArticleModal('${esc(bookOfMonth.id)}')" class="px-5 py-2.5 rounded-2xl bg-parchment text-espresso hover:bg-goldleaf hover:text-white font-semibold text-xs transition cursor-pointer">
+                    Hap skedën e librit
+                  </button>
+                </div>
+                ${(bookOfMonth.media && bookOfMonth.media[0]) ? `
+                  <div class="lg:col-span-4">
+                    <img src="${esc(bookOfMonth.media[0].url)}" class="w-full h-64 object-cover rounded-2xl border border-goldleaf/30 shadow-lg" />
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="space-y-4">
+            <h3 class="font-serif font-bold text-2xl text-espresso">Libra të Rinj në Raft & Rekomandime</h3>
+            ${otherBooks.length > 0 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${otherBooks.map(renderEditorialCard).join('')}
+              </div>
+            ` : (!bookOfMonth ? renderCleanEmptyState('fa-book', 'Nuk ka publikime ende.') : '')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. FULL-SCALE CUSTOM PAGE VIEW (MATCHES HOMEPAGE RICHNESS)
+    function renderCustomPageView(pageId) {
+      const page = appState.customPages.find(p => p.id === pageId);
+      if (!page) return renderCleanEmptyState('fa-bookmark', 'Nuk ka publikime ende.');
+
+      const posts = [...appState.posts].reverse().filter(p => p.section === 'custom:' + pageId);
+
+      return `
+        <div class="space-y-12 animate-slide-up">
+          <!-- FULL HERO BANNER -->
+          <section class="relative rounded-[2.25rem] overflow-hidden editorial-shadow border border-amberwood/30 min-h-[380px] sm:min-h-[440px] flex items-end bg-espresso">
+            <img
+              src="${esc(page.bannerUrl || DEFAULT_BOOKSHELF_SVG)}"
+              alt="${esc(page.title)}"
+              class="absolute inset-0 w-full h-full object-cover object-center"
+              onerror="this.src='${DEFAULT_BOOKSHELF_SVG}'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/75 to-espresso/30"></div>
+            <div class="relative z-10 w-full p-7 sm:p-12 lg:p-16 max-w-3xl space-y-4">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberwood/25 border border-goldleaf/40 backdrop-blur-md text-goldleaf text-xs font-semibold">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>${esc(page.badge || appState.settings.clubName)}</span>
+              </span>
+              <h2 class="font-serif font-bold text-3xl sm:text-5xl text-white leading-tight">${esc(page.title)}</h2>
+              ${page.description ? `<p class="text-sm sm:text-base text-parchment/85 leading-relaxed">${esc(page.description)}</p>` : ''}
+            </div>
+          </section>
+
+          <!-- CONTENT BLOCKS -->
+          ${(page.blocks && page.blocks.length > 0) ? `
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${page.blocks.map(b => `
+                <div class="bg-white rounded-3xl border border-amberwood/20 p-7 editorial-shadow space-y-2.5">
+                  <h3 class="font-serif font-bold text-2xl text-espresso">${esc(b.heading)}</h3>
+                  <p class="text-sm text-walnut/90 leading-relaxed whitespace-pre-line">${esc(b.body)}</p>
+                </div>
+              `).join('')}
+            </section>
+          ` : ''}
+
+          <!-- MEDIA GALLERY (5+ PHOTOS / VIDEOS) -->
+          ${(page.media && page.media.length > 0) ? `
+            <section class="space-y-4">
+              <h3 class="font-serif font-bold text-2xl text-espresso">Galeria e Fotove & Videove</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                ${page.media.map(m => {
+                  const isVid = (m.type || '').startsWith('video/');
+                  return `
+                    <div onclick="openLightbox('${esc(m.url)}', '${isVid ? 'video' : 'image'}', '${esc(m.name || '')}')" class="h-56 rounded-3xl overflow-hidden bg-espresso cursor-pointer border border-amberwood/20 editorial-shadow relative group">
+                      ${isVid
+                        ? `<video src="${esc(m.url)}" class="w-full h-full object-cover opacity-80"></video><div class="absolute inset-0 flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-amberwood text-white flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></div></div>`
+                        : `<img src="${esc(m.url)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- DOCUMENTS (3+ DOCUMENTS) -->
+          ${(page.documents && page.documents.length > 0) ? `
+            <section class="space-y-4">
+              <h3 class="font-serif font-bold text-2xl text-espresso">Dokumente & Materiale</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${page.documents.map(d => `
+                  <a href="${esc(d.url)}" download="${esc(d.name || 'dokument')}" target="_blank" class="flex items-center justify-between p-4 rounded-2xl bg-white border border-amberwood/25 hover:border-amberwood editorial-shadow transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-10 h-10 rounded-xl bg-espresso text-goldleaf flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                      </div>
+                      <span class="text-xs font-bold text-espresso truncate">${esc(d.name)}</span>
+                    </div>
+                    <i class="fa-solid fa-download text-xs text-amberwood ml-2"></i>
+                  </a>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- LINKED ARTICLES -->
+          <section class="space-y-4">
+            <h3 class="font-serif font-bold text-2xl text-espresso">Publikimet e Kësaj Faqeje</h3>
+            ${posts.length > 0 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${posts.map(renderEditorialCard).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-newspaper', 'Nuk ka publikime ende.')}
+          </section>
+        </div>
+      `;
+    }
+
+    // 5. MULTI-QUESTION POLLS & QUIZZES
+    function renderPollsAndQuizzesView() {
+      return `
+        <div class="space-y-10 animate-slide-up">
+          <div class="rounded-[2rem] bg-espresso text-parchment p-7 sm:p-10 editorial-shadow border border-amberwood/30">
+            <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white">Sondazhe dhe Kuize</h2>
+            <p class="text-xs sm:text-sm text-parchment/80 mt-2">Merr pjesë në sondazhet e revistës dhe testo njohuritë me kuize letrare.</p>
+          </div>
+
+          <!-- SONDAZHE ME SHUMË PYETJE -->
+          <section class="space-y-5">
+            <h3 class="font-serif font-bold text-2xl text-espresso">Sondazhet</h3>
+            ${appState.polls.length > 0 ? `
+              <div class="space-y-6">
+                ${appState.polls.map(poll => `
+                  <div class="bg-white rounded-3xl border border-amberwood/20 p-6 sm:p-8 editorial-shadow space-y-6">
+                    <div>
+                      <span class="px-3 py-1 rounded-full bg-cream text-amberwood text-xs font-bold">Sondazh (${poll.questions.length} pyetje)</span>
+                      <h4 class="font-serif font-bold text-2xl text-espresso mt-2">${esc(poll.title)}</h4>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      ${poll.questions.map((qItem, qIdx) => {
+                        const voteKey = poll.id + '_' + qIdx;
+                        const hasVoted = Boolean(votedPollQuestions[voteKey]);
+                        const totalVotes = qItem.options.reduce((s, o) => s + (o.votes || 0), 0);
+                        return `
+                          <div class="p-5 rounded-2xl bg-parchment border border-amberwood/20 space-y-3">
+                            <p class="font-bold text-sm text-espresso">${qIdx + 1}. ${esc(qItem.question)}</p>
+                            <div class="space-y-2">
+                              ${qItem.options.map((opt, optIdx) => {
+                                const pct = totalVotes > 0 ? Math.round(((opt.votes || 0) / totalVotes) * 100) : 0;
+                                return `
+                                  <button onclick="voteInMultiPoll('${esc(poll.id)}', ${qIdx}, ${optIdx})" class="w-full text-left p-3 rounded-xl border border-amberwood/25 bg-white hover:border-amberwood transition relative overflow-hidden cursor-pointer">
+                                    <div class="absolute inset-y-0 left-0 bg-amberwood/15 transition-all" style="width:${hasVoted ? pct : 0}%"></div>
+                                    <div class="relative flex items-center justify-between text-xs font-semibold text-espresso">
+                                      <span>${esc(opt.text)}</span>
+                                      ${hasVoted ? `<span class="font-bold text-amberwood">${pct}% (${opt.votes || 0})</span>` : ''}
+                                    </div>
+                                  </button>
+                                `;
+                              }).join('')}
+                            </div>
+                            <p class="text-[11px] text-walnut/70">Vota: ${totalVotes}</p>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-square-poll-vertical', 'Nuk ka sondazhe ende.')}
+          </section>
+
+          <!-- KUIZE ME SHUMË PYETJE -->
+          <section class="space-y-5">
+            <h3 class="font-serif font-bold text-2xl text-espresso">Kuize Letrare & Diturie</h3>
+            ${appState.quizzes.length > 0 ? `
+              <div class="space-y-6">
+                ${appState.quizzes.map(quiz => {
+                  const selections = quizUserSelections[quiz.id] || {};
+                  const answeredCount = Object.keys(selections).length;
+                  let correctCount = 0;
+                  quiz.questions.forEach((q, idx) => {
+                    if (selections[idx] === q.correctIndex) correctCount++;
+                  });
+
+                  return `
+                    <div class="bg-white rounded-3xl border border-amberwood/20 p-6 sm:p-8 editorial-shadow space-y-6">
+                      <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <span class="px-3 py-1 rounded-full bg-cream text-amberwood text-xs font-bold">Kuiz (${quiz.questions.length} pyetje)</span>
+                          <h4 class="font-serif font-bold text-2xl text-espresso mt-2">${esc(quiz.title)}</h4>
+                        </div>
+                        ${answeredCount > 0 ? `
+                          <div class="px-4 py-2 rounded-2xl bg-espresso text-goldleaf text-xs font-bold">
+                            Rezultati: ${correctCount} / ${quiz.questions.length}
+                          </div>
+                        ` : ''}
+                      </div>
+
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${quiz.questions.map((qItem, qIdx) => {
+                          const chosen = selections[qIdx];
+                          return `
+                            <div class="p-5 rounded-2xl bg-parchment border border-amberwood/20 space-y-3">
+                              <p class="font-bold text-sm text-espresso">${qIdx + 1}. ${esc(qItem.question)}</p>
+                              <div class="space-y-2">
+                                ${qItem.options.map((opt, optIdx) => {
+                                  let style = 'bg-white border-amberwood/25 text-espresso hover:border-amberwood';
+                                  if (chosen !== undefined) {
+                                    if (optIdx === qItem.correctIndex) style = 'bg-forest text-white border-forest';
+                                    else if (optIdx === chosen) style = 'bg-red-800 text-white border-red-800';
+                                  }
+                                  return `
+                                    <button onclick="answerMultiQuiz('${esc(quiz.id)}', ${qIdx}, ${optIdx})" class="w-full text-left p-3 rounded-xl border text-xs font-semibold transition cursor-pointer ${style}">
+                                      ${esc(opt)}
+                                    </button>
+                                  `;
+                                }).join('')}
+                              </div>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-puzzle-piece', 'Nuk ka kuize ende.')}
+          </section>
+        </div>
+      `;
+    }
+
+    function voteInMultiPoll(pollId, qIdx, optIdx) {
+      const voteKey = pollId + '_' + qIdx;
+      if (votedPollQuestions[voteKey]) {
+        showToast('Keni votuar tashmë për këtë pyetje.', 'info');
+        return;
+      }
+      const poll = appState.polls.find(p => p.id === pollId);
+      if (!poll || !poll.questions[qIdx] || !poll.questions[qIdx].options[optIdx]) return;
+      poll.questions[qIdx].options[optIdx].votes = (poll.questions[qIdx].options[optIdx].votes || 0) + 1;
+      votedPollQuestions[voteKey] = true;
+      saveState();
+      renderPublicMain();
+      showToast('Vota juaj u regjistrua.', 'success');
+    }
+
+    function answerMultiQuiz(quizId, qIdx, optIdx) {
+      if (!quizUserSelections[quizId]) quizUserSelections[quizId] = {};
+      quizUserSelections[quizId][qIdx] = optIdx;
+      renderPublicMain();
+    }
+
+    // 6. RRETH KLUBIT DHE EKIPIT
+    function renderAboutAndTeamView() {
+      const s = appState.settings;
+      return `
+        <div class="space-y-10 animate-slide-up">
+          <div class="rounded-[2rem] bg-espresso text-parchment p-7 sm:p-10 editorial-shadow border border-amberwood/30">
+            <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white">Rreth Klubit dhe Ekipit</h2>
+            <p class="text-xs sm:text-sm text-parchment/80 mt-2">${esc(s.clubName)} • ${esc(s.schoolName)}</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-3xl border border-amberwood/20 p-7 editorial-shadow space-y-3">
+              <h3 class="font-serif font-bold text-2xl text-espresso">Kush Jemi</h3>
+              ${s.aboutMission
+                ? `<p class="text-sm text-walnut/90 leading-relaxed whitespace-pre-line">${esc(s.aboutMission)}</p>`
+                : `<p class="text-xs text-walnut/60 italic">Nuk ka informacion ende.</p>`}
+            </div>
+
+            <div class="lg:col-span-5 bg-cream rounded-3xl border border-amberwood/25 p-7 space-y-5">
+              <h3 class="font-serif font-bold text-2xl text-espresso">Orari & Vendndodhja</h3>
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-clock text-amberwood mt-1"></i>
+                  <div>
+                    <p class="font-bold text-espresso">Orari i Mbledhjeve</p>
+                    <p class="text-walnut/80">${esc(s.aboutSchedule || '—')}</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-location-dot text-amberwood mt-1"></i>
+                  <div>
+                    <p class="font-bold text-espresso">Vendndodhja</p>
+                    <p class="text-walnut/80">${esc(s.aboutLocation || '—')}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="space-y-4">
+            <h3 class="font-serif font-bold text-2xl text-espresso">Redaksia, Biblioteka & Mësuesit Mbikëqyrës</h3>
+            ${appState.members.length > 0 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                ${appState.members.map(m => `
+                  <div class="bg-white rounded-3xl border border-amberwood/20 p-6 text-center editorial-shadow space-y-2.5">
+                    <div class="w-20 h-20 rounded-2xl bg-espresso text-goldleaf flex items-center justify-center font-serif font-bold text-2xl mx-auto overflow-hidden border border-amberwood/30">
+                      ${m.photoUrl ? `<img src="${esc(m.photoUrl)}" class="w-full h-full object-cover" />` : esc(m.name.charAt(0).toUpperCase())}
+                    </div>
+                    <div>
+                      <h4 class="font-serif font-bold text-lg text-espresso">${esc(m.name)}</h4>
+                      <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-cream text-amberwood text-xs font-bold">${esc(m.role)}</span>
+                    </div>
+                    ${m.studentClass ? `<p class="text-xs text-walnut/75">${esc(m.studentClass)}</p>` : ''}
+                    ${m.bio ? `<p class="text-xs text-walnut/80 line-clamp-3">${esc(m.bio)}</p>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-users', 'Nuk ka anëtarë të regjistruar ende.')}
+          </section>
+        </div>
+      `;
+    }
+
+    // 7. KONTAKT DHE KALENDAR
+    function renderContactAndCalendarView() {
+      const s = appState.settings;
+      return `
+        <div class="space-y-10 animate-slide-up">
+          <div class="rounded-[2rem] bg-espresso text-parchment p-7 sm:p-10 editorial-shadow border border-amberwood/30">
+            <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white">Kontakt dhe Kalendar</h2>
+            <p class="text-xs sm:text-sm text-parchment/80 mt-2">Afatet e dorëzimit të shkrimeve dhe kontaktet e klubit.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-6 space-y-4">
+              <h3 class="font-serif font-bold text-2xl text-espresso">Kalendari i Afateve</h3>
+              ${appState.calendarEvents.length > 0 ? `
+                <div class="space-y-3">
+                  ${appState.calendarEvents.map(ev => `
+                    <div class="p-5 rounded-3xl bg-white border border-amberwood/20 editorial-shadow flex items-start gap-4">
+                      <div class="px-3.5 py-2 rounded-2xl bg-espresso text-goldleaf text-center shrink-0">
+                        <span class="block text-xs font-bold">${esc(ev.date)}</span>
+                      </div>
+                      <div>
+                        <h4 class="font-serif font-bold text-lg text-espresso">${esc(ev.title)}</h4>
+                        ${ev.description ? `<p class="text-xs text-walnut/80 mt-1">${esc(ev.description)}</p>` : ''}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : renderCleanEmptyState('fa-calendar-days', 'Nuk ka afate të publikuara ende.')}
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+              <h3 class="font-serif font-bold text-2xl text-espresso">Na Kontaktoni</h3>
+              <div class="bg-cream rounded-3xl border border-amberwood/25 p-5 space-y-2 text-xs">
+                ${s.contactEmail ? `<p><strong class="text-espresso">Email:</strong> <span class="text-walnut">${esc(s.contactEmail)}</span></p>` : ''}
+                ${s.contactPhone ? `<p><strong class="text-espresso">Telefon:</strong> <span class="text-walnut">${esc(s.contactPhone)}</span></p>` : ''}
+                <p><strong class="text-espresso">Adresa:</strong> <span class="text-walnut">${esc(s.contactAddress)}</span></p>
+              </div>
+
+              <form onsubmit="handleContactSubmit(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 editorial-shadow space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Emri *</label>
+                  <input type="text" id="cnt-name" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Email ose Kontakt *</label>
+                  <input type="text" id="cnt-email" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Mesazhi *</label>
+                  <textarea id="cnt-msg" rows="4" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood"></textarea>
+                </div>
+                <button type="submit" class="px-6 py-3 rounded-2xl bg-espresso hover:bg-amberwood text-parchment font-semibold text-xs transition cursor-pointer">
+                  Dërgo Mesazhin
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      appState.contactMessages.unshift({
+        id: uid('cnt'),
+        name: document.getElementById('cnt-name').value.trim(),
+        email: document.getElementById('cnt-email').value.trim(),
+        message: document.getElementById('cnt-msg').value.trim(),
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      e.target.reset();
+      showToast('Mesazhi u dërgua me sukses.', 'success');
+    }
+
+    // 8. DËRGO SHKRIM / PROPOZIME / ANKESA / VLERËSIME + GJURMIMI ME KOD UNIK
+    function renderFeedbackAndTrackingView() {
+      const approvedReviews = appState.trackedMessages.filter(m => m.approvedPublic);
+
+      return `
+        <div class="space-y-10 animate-slide-up">
+          <div class="rounded-[2rem] bg-espresso text-parchment p-7 sm:p-10 editorial-shadow border border-amberwood/30">
+            <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white">Dërgo Shkrim, Propozim ose Vlerësim</h2>
+            <p class="text-xs sm:text-sm text-parchment/80 mt-2">
+              Dërgo artikuj, ide, propozime, ankesa ose vlerësime dhe ruaj kodin unik për të ndjekur statusin dhe përgjigjen.
+            </p>
+          </div>
+
+          <!-- TRACKING BY CODE CARD -->
+          <div class="bg-cream rounded-3xl border border-amberwood/30 p-6 sm:p-8 editorial-shadow space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-serif font-bold text-xl text-espresso"><i class="fa-solid fa-magnifying-glass text-amberwood mr-2"></i>Kontrollo Statusin e Mesazhit me Kod</h3>
+              </div>
+              <form onsubmit="lookupMessageByCode(event)" class="flex gap-2 w-full md:w-auto">
+                <input type="text" id="track-code-input" required placeholder="p.sh. MSG-123456" class="flex-1 md:w-56 px-4 py-2.5 rounded-2xl bg-white border border-amberwood/30 text-xs font-mono font-bold uppercase focus:outline-none focus:border-amberwood" />
+                <button type="submit" class="px-5 py-2.5 rounded-2xl bg-espresso hover:bg-amberwood text-parchment text-xs font-semibold transition cursor-pointer">
+                  Kontrollo
+                </button>
+              </form>
+            </div>
+
+            ${lookupTrackingResult ? `
+              <div class="p-5 rounded-2xl bg-white border border-amberwood/25 space-y-3 animate-slide-up">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-xs font-bold text-amberwood">${esc(lookupTrackingResult.trackingCode)}</span>
+                    <h4 class="font-serif font-bold text-lg text-espresso">${esc(lookupTrackingResult.title || lookupTrackingResult.category)}</h4>
+                    <p class="text-[11px] text-walnut/75">${lookupTrackingResult.anonymous ? 'Anonim' : esc(lookupTrackingResult.name)} • ${esc(lookupTrackingResult.role)}${lookupTrackingResult.studentClass ? ' • ' + esc(lookupTrackingResult.studentClass) : ''}</p>
+                  </div>
+                  <span class="px-3.5 py-1.5 rounded-full text-xs font-bold ${getStatusBadgeClass(lookupTrackingResult.status)}">
+                    ${esc(lookupTrackingResult.status)}
+                  </span>
+                </div>
+                <p class="text-xs text-espresso/90 whitespace-pre-line">${esc(lookupTrackingResult.message)}</p>
+                ${lookupTrackingResult.reply ? `
+                  <div class="p-4 rounded-2xl bg-parchment border-l-4 border-amberwood space-y-1">
+                    <p class="text-[11px] font-bold text-amberwood uppercase">Përgjigjja nga Redaksia:</p>
+                    <p class="text-xs text-espresso leading-relaxed whitespace-pre-line">${esc(lookupTrackingResult.reply)}</p>
+                  </div>
+                ` : `<p class="text-[11px] text-walnut/60 italic">Ende nuk ka një përgjigje të shkruar.</p>`}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- FORMULARI I DËRGIMIT -->
+            <div class="lg:col-span-7 space-y-4">
+              ${lastGeneratedTrackingCode ? `
+                <div class="p-6 rounded-3xl bg-forest text-white editorial-shadow border border-goldleaf/40 space-y-3 animate-slide-up">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-goldleaf">Kodi Juaj i Gjurmimit</span>
+                    <button onclick="copyTextToClipboard('${esc(lastGeneratedTrackingCode)}')" class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold cursor-pointer">
+                      <i class="fa-solid fa-copy mr-1"></i>Kopjo Kodin
+                    </button>
+                  </div>
+                  <p class="font-mono font-bold text-2xl sm:text-3xl tracking-wider text-white">${esc(lastGeneratedTrackingCode)}</p>
+                  <p class="text-xs text-parchment/85">Ruajeni këtë kod për të parë statusin dhe përgjigjen e redaksisë në çdo kohë.</p>
+                </div>
+              ` : ''}
+
+              <form onsubmit="handleTrackedMessageSubmit(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 sm:p-8 editorial-shadow space-y-4">
+                <h3 class="font-serif font-bold text-2xl text-espresso">Formular Dërgimi</h3>
+
+                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cream border border-amberwood/25">
+                  <label for="tm-anon" class="text-xs font-bold text-espresso cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-user-secret text-amberwood"></i>
+                    <span>Dërgo si Anonim</span>
+                  </label>
+                  <input type="checkbox" id="tm-anon" onchange="toggleTrackedAnon()" class="w-4 h-4 accent-amberwood cursor-pointer" />
+                </div>
+
+                <div id="tm-name-group">
+                  <label class="block text-xs font-bold text-espresso mb-1">Emri dhe Mbiemri *</label>
+                  <input type="text" id="tm-name" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-espresso mb-1">Kush jeni *</label>
+                    <select id="tm-role" onchange="toggleTrackedClass()" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood">
+                      <option value="Nxënës/e">Nxënës/e</option>
+                      <option value="Prind">Prind</option>
+                      <option value="Mësues/e">Mësues/e</option>
+                      <option value="Drejtor/eshë">Drejtor/eshë</option>
+                      <option value="Vizitor/e">Vizitor/e</option>
+                    </select>
+                  </div>
+
+                  <div id="tm-class-group">
+                    <label class="block text-xs font-bold text-espresso mb-1">Klasa</label>
+                    <select id="tm-class" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood">
+                      <option value="">Zgjidh klasën</option>
+                      ${appState.classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-espresso mb-1">Lloji i Dërgimit *</label>
+                    <select id="tm-category" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood">
+                      <option value="Shkrim / Artikull për revistën">Shkrim / Artikull për revistën</option>
+                      <option value="Propozim">Propozim</option>
+                      <option value="Ankesë">Ankesë</option>
+                      <option value="Vlerësim / Review">Vlerësim / Review</option>
+                      <option value="Sugjerim librash">Sugjerim librash</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-espresso mb-1">Rubrika (për shkrime)</label>
+                    <select id="tm-section" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood">
+                      <option value="lajme">Lajme të shkollës</option>
+                      <option value="aktivitete">Aktivitete</option>
+                      <option value="biblioteka">Këndi i bibliotekës</option>
+                      <option value="kulture">Kulturë dhe art</option>
+                      <option value="shkence">Shkencë & teknologji</option>
+                      <option value="intervista">Intervista</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-espresso mb-1">Titulli *</label>
+                    <input type="text" id="tm-title" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-espresso mb-1">Vlerësimi (Yje)</label>
+                    <select id="tm-stars" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood">
+                      <option value="5">★★★★★ (5)</option>
+                      <option value="4">★★★★☆ (4)</option>
+                      <option value="3">★★★☆☆ (3)</option>
+                      <option value="2">★★☆☆☆ (2)</option>
+                      <option value="1">★☆☆☆☆ (1)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Përmbajtja / Mesazhi *</label>
+                  <textarea id="tm-message" rows="5" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Bashkëngjit Foto (Opsionale)</label>
+                  <input type="file" id="tm-files" accept="image/*" multiple class="w-full text-xs text-walnut file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-cream file:text-espresso file:font-semibold hover:file:bg-amberwood hover:file:text-white cursor-pointer" />
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-espresso hover:bg-amberwood text-parchment font-semibold text-sm transition cursor-pointer shadow-md">
+                  <i class="fa-solid fa-paper-plane mr-2 text-goldleaf"></i>Dërgo dhe Gjenero Kodin
+                </button>
+              </form>
+            </div>
+
+            <!-- VLERËSIMET E MIRATUARA PUBLIKE -->
+            <div class="lg:col-span-5 space-y-4">
+              <h3 class="font-serif font-bold text-2xl text-espresso">Vlerësime & Mendime</h3>
+              ${approvedReviews.length > 0 ? `
+                <div class="space-y-4">
+                  ${approvedReviews.map(r => `
+                    <div class="p-6 rounded-3xl bg-white border border-amberwood/20 editorial-shadow space-y-2">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <p class="font-bold text-sm text-espresso">${r.anonymous ? 'Anonim' : esc(r.name)}</p>
+                          <p class="text-[11px] text-walnut/75">${esc(r.role)}${r.studentClass ? ' • ' + esc(r.studentClass) : ''} • ${esc(r.category)}</p>
+                        </div>
+                        <span class="text-amberwood text-xs">${'★'.repeat(Number(r.stars || 5))}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-espresso/90 leading-relaxed">${esc(r.message)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : renderCleanEmptyState('fa-comments', 'Nuk ka vlerësime publike ende.')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'E miratuar':
+        case 'E zgjidhur':
+          return 'bg-forest text-white';
+        case 'Në shqyrtim':
+          return 'bg-amberwood text-white';
+        case 'E refuzuar':
+          return 'bg-red-800 text-white';
+        default:
+          return 'bg-cream text-espresso border border-amberwood/30';
+      }
+    }
+
+    function toggleTrackedAnon() {
+      const isAnon = document.getElementById('tm-anon').checked;
+      const group = document.getElementById('tm-name-group');
+      const input = document.getElementById('tm-name');
+      group.classList.toggle('hidden', isAnon);
+      input.required = !isAnon;
+    }
+
+    function toggleTrackedClass() {
+      const role = document.getElementById('tm-role').value;
+      document.getElementById('tm-class-group').classList.toggle('hidden', role !== 'Nxënës/e' && role !== 'Prind');
+    }
+
+    async function handleTrackedMessageSubmit(e) {
+      e.preventDefault();
+      const isAnon = document.getElementById('tm-anon').checked;
+      const role = document.getElementById('tm-role').value;
+      const files = await readFilesAsDataUrls(document.getElementById('tm-files').files);
+      const code = generateTrackingCode();
+
+      appState.trackedMessages.unshift({
+        id: uid('tm'),
+        trackingCode: code,
+        anonymous: isAnon,
+        name: isAnon ? 'Anonim' : document.getElementById('tm-name').value.trim(),
+        role,
+        studentClass: (role === 'Nxënës/e' || role === 'Prind') ? document.getElementById('tm-class').value : '',
+        category: document.getElementById('tm-category').value,
+        section: document.getElementById('tm-section').value,
+        title: document.getElementById('tm-title').value.trim(),
+        stars: Number(document.getElementById('tm-stars').value),
+        message: document.getElementById('tm-message').value.trim(),
+        media: files,
+        status: 'Në pritje',
+        reply: '',
+        approvedPublic: false,
+        createdAt: new Date().toISOString()
+      });
+
+      lastGeneratedTrackingCode = code;
+      saveState();
+      renderPublicMain();
+      showToast('Mesazhi u dërgua! Kodi juaj: ' + code, 'success');
+    }
+
+    function lookupMessageByCode(e) {
+      e.preventDefault();
+      const code = document.getElementById('track-code-input').value.trim().toUpperCase();
+      const found = appState.trackedMessages.find(m => m.trackingCode.toUpperCase() === code);
+      if (!found) {
+        lookupTrackingResult = null;
+        renderPublicMain();
+        showToast('Nuk u gjet asnjë mesazh me këtë kod.', 'error');
+        return;
+      }
+      lookupTrackingResult = found;
+      renderPublicMain();
+    }
+
+    // =========================================================================
+    // FULL-SCREEN PORTAL (MODERATOR, STAFF/TEACHER/LIBRARIAN, & STUDENT CARDS)
+    // =========================================================================
+    function openFullScreenPortal() {
+      document.getElementById('public-shell').classList.add('hidden');
+      document.getElementById('portal-shell').classList.remove('hidden');
+      renderFullScreenPortal();
+    }
+
+    function exitFullScreenPortal() {
+      document.getElementById('portal-shell').classList.add('hidden');
+      document.getElementById('public-shell').classList.remove('hidden');
+      syncPublicBranding();
+      renderPublicMain();
+    }
+
+    function logoutPortal() {
+      portalSession = null;
+      syncPublicBranding();
+      renderFullScreenPortal();
+      showToast('Dolët nga portali.', 'info');
+    }
+
+    function isStaffRole(roleStr) {
+      const r = (roleStr || '').toLowerCase();
+      return r.includes('mësues') || r.includes('mesues') || r.includes('bibliotek') || r.includes('drejt') || r.includes('mbikëqyr');
+    }
+
+    function handlePortalLogin(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('login-name').value.trim();
+      const codeVal = document.getElementById('login-code').value.trim();
+
+      if (nameVal.toLowerCase() === 'marjon musta' && codeVal === '2691589') {
+        portalSession = {
+          role: 'moderator',
+          user: { id: 'mod_marjon', name: 'Marjon Musta', title: 'Moderator' }
+        };
+        portalTab = 'overview';
+        syncPublicBranding();
+        renderFullScreenPortal();
+        showToast('Mirë se vini në Portal.', 'success');
+        return;
+      }
+
+      const member = appState.members.find(
+        m => m.name.trim().toLowerCase() === nameVal.toLowerCase() && String(m.code).trim() === codeVal
+      );
+
+      if (member) {
+        const staff = member.accountType === 'staff' || isStaffRole(member.role);
+        portalSession = {
+          role: staff ? 'staff' : 'student',
+          user: member
+        };
+        portalTab = staff ? 'overview' : 'student-card';
+        syncPublicBranding();
+        renderFullScreenPortal();
+        showToast(`Mirë se vini, ${member.name}.`, 'success');
+        return;
+      }
+
+      showToast('Emri ose kodi i hyrjes nuk është i saktë.', 'error');
+    }
+
+    function renderFullScreenPortal() {
+      const shell = document.getElementById('portal-shell');
+
+      // 1. CLEAN LOGIN VIEW
+      if (!portalSession) {
+        shell.innerHTML = `
+          <div class="min-h-screen flex flex-col justify-between bg-parchment p-4 sm:p-8">
+            <div class="max-w-6xl w-full mx-auto flex items-center justify-between">
+              <button onclick="exitFullScreenPortal()" class="px-4 py-2.5 rounded-2xl bg-cream hover:bg-espresso hover:text-white text-espresso text-xs font-semibold transition cursor-pointer flex items-center gap-2 border border-amberwood/25">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Kthehu në Kryefaqe</span>
+              </button>
+            </div>
+
+            <div class="max-w-md w-full mx-auto bg-white rounded-[2rem] border border-amberwood/25 p-8 sm:p-10 editorial-shadow space-y-6 my-8 animate-slide-up">
+              <div class="text-center space-y-2">
+                <div class="w-16 h-16 rounded-2xl bg-espresso text-goldleaf flex items-center justify-center text-2xl mx-auto shadow-md">
+                  <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Portali i Redaksisë</h2>
+                <p class="text-xs text-walnut/80">${esc(appState.settings.schoolName)}</p>
+              </div>
+
+              <form onsubmit="handlePortalLogin(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1.5">Emri i Plotë</label>
+                  <input type="text" id="login-name" required autocomplete="off" class="w-full px-4 py-3.5 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1.5">Kodi i Hyrjes</label>
+                  <input type="password" id="login-code" required autocomplete="off" class="w-full px-4 py-3.5 rounded-2xl bg-parchment border border-amberwood/25 text-sm focus:outline-none focus:border-amberwood" />
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-espresso hover:bg-amberwood text-parchment font-semibold text-sm transition cursor-pointer shadow-md">
+                  Hyr në Portal
+                </button>
+              </form>
+            </div>
+
+            <div class="text-center text-xs text-walnut/60">
+              ${esc(appState.settings.clubName)}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. STUDENT RICH WORKSPACE (WITH DIGITAL STUDENT & LIBRARY CARD + MULTIPLE PANELS)
+      if (portalSession.role === 'student') {
+        const student = appState.members.find(m => m.id === portalSession.user.id) || portalSession.user;
+        const studentMenu = [
+          { id: 'student-card', label: 'Karta e Nxënësit & Bibliotekës', icon: 'fa-id-card' },
+          { id: 'student-books', label: 'Librat e Mi & Huazimet', icon: 'fa-book-open-reader' },
+          { id: 'student-write', label: 'Dërgo Shkrim / Projekt', icon: 'fa-pen-nib' },
+          { id: 'student-submissions', label: 'Shkrimet e Mia', icon: 'fa-folder-open' },
+          { id: 'student-notes', label: 'Detyra & Shënime Personale', icon: 'fa-list-check' }
+        ];
+
+        shell.innerHTML = `
+          <div class="min-h-screen flex flex-col lg:flex-row bg-parchment text-espresso">
+            <aside class="w-full lg:w-72 bg-espresso text-parchment flex flex-col shrink-0 border-b lg:border-b-0 lg:border-r border-amberwood/30">
+              <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-amberwood text-white flex items-center justify-center font-serif font-bold text-lg overflow-hidden">
+                    ${student.photoUrl ? `<img src="${esc(student.photoUrl)}" class="w-full h-full object-cover" />` : esc(student.name.charAt(0).toUpperCase())}
+                  </div>
+                  <div>
+                    <h2 class="font-serif font-bold text-base text-white">${esc(student.name)}</h2>
+                    <p class="text-[11px] text-goldleaf">${esc(student.role)}${student.studentClass ? ' • ' + esc(student.studentClass) : ''}</p>
+                  </div>
+                </div>
+                <button onclick="exitFullScreenPortal()" class="lg:hidden px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold">Kryefaqja</button>
+              </div>
+
+              <nav class="flex-1 p-3 space-y-1 overflow-x-auto lg:overflow-y-auto flex lg:block gap-1">
+                ${studentMenu.map(item => `
+                  <button onclick="switchPortalTab('${item.id}')" class="w-full text-left px-4 py-3 rounded-xl text-xs font-semibold flex items-center gap-3 whitespace-nowrap transition cursor-pointer ${portalTab === item.id ? 'portal-sidebar-active' : 'text-parchment/75 hover:bg-white/5 hover:text-white'}">
+                    <i class="fa-solid ${item.icon} w-4 text-goldleaf"></i>
+                    <span>${esc(item.label)}</span>
+                  </button>
+                `).join('')}
+              </nav>
+
+              <div class="p-4 border-t border-white/10 hidden lg:flex flex-col gap-2">
+                <button onclick="exitFullScreenPortal()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+                  <i class="fa-solid fa-globe mr-1.5 text-goldleaf"></i>Kryefaqja
+                </button>
+                <button onclick="logoutPortal()" class="w-full py-2.5 px-4 rounded-xl bg-amberwood hover:bg-goldleaf text-white text-xs font-semibold transition cursor-pointer">
+                  <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Dil
+                </button>
+              </div>
+            </aside>
+
+            <main class="flex-1 p-5 sm:p-8 lg:p-10 overflow-y-auto">
+              <div class="max-w-4xl mx-auto">
+                ${renderStudentWorkspaceContent(student)}
+              </div>
+            </main>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. MODERATOR & TEACHER / LIBRARIAN FULL-SCREEN WORKSPACE
+      const isMod = portalSession.role === 'moderator';
+      const pendingMsgs = appState.trackedMessages.filter(m => m.status === 'Në pritje' || m.status === 'Në shqyrtim').length;
+
+      const menu = [
+        { id: 'overview', label: 'Përmbledhja', icon: 'fa-compass' },
+        ...(!isMod ? [{ id: 'staff-card', label: 'Karta Ime e Stafit & Bibliotekës', icon: 'fa-id-card' }] : []),
+        { id: 'posts', label: `Publikime & Aktivitete (${appState.posts.length})`, icon: 'fa-newspaper' },
+        { id: 'pages', label: `Faqe të Reja (${appState.customPages.length})`, icon: 'fa-folder-plus' },
+        ...(isMod ? [{ id: 'design', label: 'Pamja, Baneri & Tekstet', icon: 'fa-paintbrush' }] : []),
+        { id: 'members', label: `Anëtarët, Mësuesit & Kartat (${appState.members.length})`, icon: 'fa-users-gear' },
+        { id: 'loans', label: `Huazimet e Bibliotekës (${appState.libraryLoans.length})`, icon: 'fa-book-bookmark' },
+        { id: 'classes', label: `Klasat (${appState.classes.length})`, icon: 'fa-graduation-cap' },
+        { id: 'polls', label: 'Sondazhe & Kuize', icon: 'fa-square-poll-vertical' },
+        { id: 'calendar', label: 'Kalendari i Afateve', icon: 'fa-calendar-days' },
+        { id: 'inbox', label: `Mesazhe & Shkrime (${appState.trackedMessages.length})`, icon: 'fa-inbox', badge: pendingMsgs },
+        ...(isMod ? [{ id: 'backup', label: 'Kopje Rezervë (JSON)', icon: 'fa-database' }] : [])
+      ];
+
+      shell.innerHTML = `
+        <div class="min-h-screen flex flex-col lg:flex-row bg-parchment text-espresso">
+          <aside class="w-full lg:w-72 bg-espresso text-parchment flex flex-col shrink-0 border-b lg:border-b-0 lg:border-r border-amberwood/30">
+            <div class="p-6 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-amberwood text-white flex items-center justify-center font-serif font-bold text-lg shadow">
+                  <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+                <div>
+                  <h2 class="font-serif font-bold text-base text-white">${esc(portalSession.user.name)}</h2>
+                  <p class="text-[11px] text-goldleaf">${esc(isMod ? 'Moderator' : portalSession.user.role)}</p>
+                </div>
+              </div>
+              <button onclick="exitFullScreenPortal()" class="lg:hidden px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold">Kryefaqja</button>
+            </div>
+
+            <nav class="flex-1 p-3 space-y-1 overflow-x-auto lg:overflow-y-auto flex lg:block gap-1">
+              ${menu.map(item => `
+                <button onclick="switchPortalTab('${item.id}')" class="w-full text-left px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 whitespace-nowrap transition cursor-pointer ${portalTab === item.id ? 'portal-sidebar-active' : 'text-parchment/75 hover:bg-white/5 hover:text-white'}">
+                  <span class="flex items-center gap-3">
+                    <i class="fa-solid ${item.icon} w-4 text-goldleaf"></i>
+                    <span>${esc(item.label)}</span>
+                  </span>
+                  ${item.badge ? `<span class="px-2 py-0.5 rounded-full bg-amberwood text-white text-[10px] font-bold">${item.badge}</span>` : ''}
+                </button>
+              `).join('')}
+            </nav>
+
+            <div class="p-4 border-t border-white/10 hidden lg:flex flex-col gap-2">
+              <button onclick="exitFullScreenPortal()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+                <i class="fa-solid fa-globe mr-1.5 text-goldleaf"></i>Shiko Faqen Publike
+              </button>
+              <button onclick="logoutPortal()" class="w-full py-2.5 px-4 rounded-xl bg-amberwood hover:bg-goldleaf text-white text-xs font-semibold transition cursor-pointer">
+                <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Dil nga Portali
+              </button>
+            </div>
+          </aside>
+
+          <main class="flex-1 p-5 sm:p-8 lg:p-10 overflow-y-auto">
+            <div class="max-w-5xl mx-auto">
+              ${renderPortalTabContent(isMod)}
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // DIGITAL STUDENT / STAFF / LIBRARY CARD GENERATOR
+    // -------------------------------------------------------------------------
+    function renderDigitalIdCard(member, isStaff = false) {
+      const cardNo = member.cardNumber || 'PE-2026-0001';
+      return `
+        <div id="printable-id-card" class="max-w-lg mx-auto rounded-[2rem] overflow-hidden editorial-shadow border-2 border-goldleaf/50 bg-gradient-to-br from-espresso via-walnut to-espresso text-parchment p-6 sm:p-8 relative">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amberwood text-white flex items-center justify-center text-lg">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-widest text-goldleaf font-bold">${esc(appState.settings.schoolName)}</p>
+                <h3 class="font-serif font-bold text-base text-white">${isStaff ? 'Karta Zyrtare e Stafit & Bibliotekës' : 'Karta e Nxënësit & Bibliotekës'}</h3>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-forest text-white text-[10px] font-bold border border-goldleaf/40">AKTIVE</span>
+          </div>
+
+          <div class="py-6 flex items-center gap-5">
+            <div class="w-24 h-24 rounded-2xl bg-parchment text-espresso flex items-center justify-center font-serif font-bold text-3xl overflow-hidden border-2 border-goldleaf shrink-0 shadow-lg">
+              ${member.photoUrl ? `<img src="${esc(member.photoUrl)}" class="w-full h-full object-cover" />` : esc(member.name.charAt(0).toUpperCase())}
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <h4 class="font-serif font-bold text-2xl text-white truncate">${esc(member.name)}</h4>
+              <p class="text-xs font-bold text-goldleaf">${esc(member.role)}</p>
+              ${member.studentClass ? `<p class="text-xs text-parchment/85">Klasa: <strong>${esc(member.studentClass)}</strong></p>` : ''}
+              <p class="text-[11px] font-mono text-parchment/75">Nr. Kartës: <strong class="text-white">${esc(cardNo)}</strong></p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/15 flex items-center justify-between gap-4">
+            <div class="text-[10px] text-parchment/70 space-y-0.5">
+              <p>${esc(appState.settings.clubName)}</p>
+              <p>Vlefshmëria: Viti Shkollor 2026–2027</p>
+            </div>
+            <!-- SVG BARCODE -->
+            <div class="bg-white px-3 py-1.5 rounded-xl">
+              <svg width="110" height="28" viewBox="0 0 110 28">
+                <rect x="2" y="2" width="3" height="24" fill="#231710"/>
+                <rect x="8" y="2" width="1" height="24" fill="#231710"/>
+                <rect x="12" y="2" width="4" height="24" fill="#231710"/>
+                <rect x="19" y="2" width="2" height="24" fill="#231710"/>
+                <rect x="24" y="2" width="1" height="24" fill="#231710"/>
+                <rect x="28" y="2" width="3" height="24" fill="#231710"/>
+                <rect x="34" y="2" width="2" height="24" fill="#231710"/>
+                <rect x="39" y="2" width="4" height="24" fill="#231710"/>
+                <rect x="46" y="2" width="1" height="24" fill="#231710"/>
+                <rect x="50" y="2" width="3" height="24" fill="#231710"/>
+                <rect x="56" y="2" width="2" height="24" fill="#231710"/>
+                <rect x="61" y="2" width="1" height="24" fill="#231710"/>
+                <rect x="65" y="2" width="4" height="24" fill="#231710"/>
+                <rect x="72" y="2" width="2" height="24" fill="#231710"/>
+                <rect x="77" y="2" width="3" height="24" fill="#231710"/>
+                <rect x="83" y="2" width="1" height="24" fill="#231710"/>
+                <rect x="87" y="2" width="4" height="24" fill="#231710"/>
+                <rect x="94" y="2" width="2" height="24" fill="#231710"/>
+                <rect x="99" y="2" width="3" height="24" fill="#231710"/>
+                <rect x="105" y="2" width="2" height="24" fill="#231710"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // STUDENT WORKSPACE CONTENT
+    // -------------------------------------------------------------------------
+    function renderStudentWorkspaceContent(student) {
+      if (portalTab === 'student-card') {
+        return `
+          <div class="space-y-6 animate-slide-up">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Karta Ime e Nxënësit & Bibliotekës</h1>
+              <button onclick="window.print()" class="px-5 py-2.5 rounded-2xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">
+                <i class="fa-solid fa-print mr-1.5 text-goldleaf"></i>Printo Kartën
+              </button>
+            </div>
+            ${renderDigitalIdCard(student, false)}
+          </div>
+        `;
+      }
+
+      if (portalTab === 'student-books') {
+        const myLoans = appState.libraryLoans.filter(l => l.memberId === student.id);
+        return `
+          <div class="space-y-6 animate-slide-up">
+            <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Librat e Mi & Huazimet</h1>
+            ${myLoans.length > 0 ? `
+              <div class="space-y-3">
+                ${myLoans.map(l => `
+                  <div class="p-5 rounded-3xl bg-white border border-amberwood/20 editorial-shadow flex items-center justify-between gap-4">
+                    <div>
+                      <h4 class="font-serif font-bold text-lg text-espresso">${esc(l.bookTitle)}</h4>
+                      <p class="text-xs text-walnut/80">Marrë më: ${esc(l.borrowDate)} • Afati i kthimit: <strong>${esc(l.dueDate)}</strong></p>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-bold ${l.returned ? 'bg-forest text-white' : 'bg-amberwood text-white'}">
+                      ${l.returned ? 'E kthyer' : 'Në huazim'}
+                    </span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-book', 'Nuk keni libra të huazuar aktualisht.')}
+          </div>
+        `;
+      }
+
+      if (portalTab === 'student-write') {
+        return `
+          <div class="space-y-6 animate-slide-up">
+            <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Dërgo Shkrim ose Projekt</h1>
+            <form onsubmit="submitStudentArticle(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 sm:p-8 editorial-shadow space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Rubrika *</label>
+                  <select id="stu-sec" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm">
+                    <option value="lajme">Lajme të shkollës</option>
+                    <option value="aktivitete">Aktivitete</option>
+                    <option value="biblioteka">Këndi i bibliotekës</option>
+                    <option value="kulture">Kulturë dhe art</option>
+                    <option value="shkence">Shkencë & teknologji</option>
+                    <option value="intervista">Intervista</option>
+                    ${appState.customPages.map(cp => `<option value="custom:${esc(cp.id)}">${esc(cp.title)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Titulli *</label>
+                  <input type="text" id="stu-title" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Teksti *</label>
+                <textarea id="stu-content" rows="6" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Foto & Video</label>
+                  <input type="file" id="stu-media" accept="image/*,video/*" multiple class="text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Dokumente</label>
+                  <input type="file" id="stu-docs" accept=".pdf,.doc,.docx,.txt" multiple class="text-xs" />
+                </div>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-2xl bg-espresso hover:bg-amberwood text-parchment font-semibold text-xs transition cursor-pointer">
+                Dërgo në Redaksi
+              </button>
+            </form>
+          </div>
+        `;
+      }
+
+      if (portalTab === 'student-submissions') {
+        const mine = appState.trackedMessages.filter(m => m.memberId === student.id);
+        return `
+          <div class="space-y-6 animate-slide-up">
+            <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Shkrimet e Mia</h1>
+            ${mine.length > 0 ? `
+              <div class="space-y-3">
+                ${mine.map(m => `
+                  <div class="p-5 rounded-3xl bg-white border border-amberwood/20 editorial-shadow space-y-2">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="font-mono text-xs font-bold text-amberwood">${esc(m.trackingCode)}</span>
+                        <h4 class="font-serif font-bold text-lg text-espresso">${esc(m.title)}</h4>
+                      </div>
+                      <span class="px-3 py-1 rounded-full text-xs font-bold ${getStatusBadgeClass(m.status)}">${esc(m.status)}</span>
+                    </div>
+                    <p class="text-xs text-espresso/85">${esc(m.message)}</p>
+                    ${m.reply ? `<div class="p-3 rounded-xl bg-parchment border-l-4 border-amberwood text-xs"><strong>Përgjigjja:</strong> ${esc(m.reply)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-folder-open', 'Nuk keni dërguar shkrime ende.')}
+          </div>
+        `;
+      }
+
+      // STUDENT TASKS & PERSONAL NOTES
+      const notes = appState.studentNotes[student.id] || '';
+      const tasks = appState.studentTasks[student.id] || [];
+      return `
+        <div class="space-y-6 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Detyra & Shënime Personale</h1>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-3xl border border-amberwood/20 p-6 editorial-shadow space-y-4">
+              <h3 class="font-serif font-bold text-xl text-espresso">Lista e Detyrave</h3>
+              <form onsubmit="addStudentTask(event, '${esc(student.id)}')" class="flex gap-2">
+                <input type="text" id="stu-task-input" required placeholder="Shkruaj një detyrë..." class="flex-1 px-3.5 py-2 rounded-xl bg-parchment border border-amberwood/25 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">Shto</button>
+              </form>
+              <div class="space-y-2">
+                ${tasks.map((t, idx) => `
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-parchment text-xs">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleStudentTask('${esc(student.id)}', ${idx})" class="accent-amberwood" />
+                      <span class="${t.done ? 'line-through text-walnut/50' : 'font-medium text-espresso'}">${esc(t.text)}</span>
+                    </label>
+                    <button onclick="removeStudentTask('${esc(student.id)}', ${idx})" class="text-red-700 font-bold cursor-pointer">×</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-amberwood/20 p-6 editorial-shadow space-y-4">
+              <h3 class="font-serif font-bold text-xl text-espresso">Fletorja e Shënimeve</h3>
+              <textarea id="stu-notepad" rows="8" class="w-full p-3.5 rounded-2xl bg-parchment border border-amberwood/25 text-xs leading-relaxed">${esc(notes)}</textarea>
+              <button onclick="saveStudentNotes('${esc(student.id)}')" class="px-5 py-2.5 rounded-xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">Ruaj Shënimet</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function submitStudentArticle(e) {
+      e.preventDefault();
+      const stu = portalSession.user;
+      const media = await readFilesAsDataUrls(document.getElementById('stu-media').files);
+      const docs = await readFilesAsDataUrls(document.getElementById('stu-docs').files);
+      const code = generateTrackingCode();
+
+      appState.trackedMessages.unshift({
+        id: uid('tm'),
+        memberId: stu.id,
+        trackingCode: code,
+        anonymous: false,
+        name: stu.name,
+        role: stu.role,
+        studentClass: stu.studentClass || '',
+        category: 'Shkrim / Artikull për revistën',
+        section: document.getElementById('stu-sec').value,
+        title: document.getElementById('stu-title').value.trim(),
+        stars: 5,
+        message: document.getElementById('stu-content').value.trim(),
+        media,
+        documents: docs,
+        status: 'Në pritje',
+        reply: '',
+        approvedPublic: false,
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      e.target.reset();
+      showToast('Shkrimi u dërgua! Kodi: ' + code, 'success');
+    }
+
+    function addStudentTask(e, stuId) {
+      e.preventDefault();
+      const inp = document.getElementById('stu-task-input');
+      if (!appState.studentTasks[stuId]) appState.studentTasks[stuId] = [];
+      appState.studentTasks[stuId].push({ text: inp.value.trim(), done: false });
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    function toggleStudentTask(stuId, idx) {
+      appState.studentTasks[stuId][idx].done = !appState.studentTasks[stuId][idx].done;
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    function removeStudentTask(stuId, idx) {
+      appState.studentTasks[stuId].splice(idx, 1);
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    function saveStudentNotes(stuId) {
+      appState.studentNotes[stuId] = document.getElementById('stu-notepad').value;
+      saveState();
+      showToast('Shënimet u ruajtën.', 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // MODERATOR & STAFF PORTAL TABS
+    // -------------------------------------------------------------------------
+    function switchPortalTab(tab) {
+      portalTab = tab;
+      editingPostId = null;
+      draftMedia = [];
+      draftDocs = [];
+      draftPageMedia = [];
+      draftPageDocs = [];
+      draftPageBlocks = [];
+      draftQuizQuestions = [];
+      draftPollQuestions = [];
+      renderFullScreenPortal();
+    }
+
+    function renderPortalTabContent(isMod) {
+      switch (portalTab) {
+        case 'overview': return renderPortalOverview(isMod);
+        case 'staff-card': return renderStaffCardTab();
+        case 'posts': return renderPortalPostsManager();
+        case 'pages': return renderPortalPagesManager();
+        case 'design': return isMod ? renderPortalDesignManager() : renderPortalOverview(isMod);
+        case 'members': return renderPortalMembersManager();
+        case 'loans': return renderPortalLoansManager();
+        case 'classes': return renderPortalClassesManager();
+        case 'polls': return renderPortalPollsManager();
+        case 'calendar': return renderPortalCalendarManager();
+        case 'inbox': return renderPortalInboxManager();
+        case 'backup': return isMod ? renderPortalBackupManager() : renderPortalOverview(isMod);
+        default: return renderPortalOverview(isMod);
+      }
+    }
+
+    function renderStaffCardTab() {
+      const staff = appState.members.find(m => m.id === portalSession.user.id) || portalSession.user;
+      return `
+        <div class="space-y-6 animate-slide-up">
+          <div class="flex items-center justify-between">
+            <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Karta Ime Zyrtare e Stafit & Bibliotekës</h1>
+            <button onclick="window.print()" class="px-5 py-2.5 rounded-2xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">
+              <i class="fa-solid fa-print mr-1.5 text-goldleaf"></i>Printo Kartën
+            </button>
+          </div>
+          ${renderDigitalIdCard(staff, true)}
+        </div>
+      `;
+    }
+
+    // TAB: OVERVIEW
+    function renderPortalOverview(isMod) {
+      const stats = [
+        { label: 'Publikime & Aktivitete', val: appState.posts.length, icon: 'fa-newspaper', tab: 'posts' },
+        { label: 'Faqe të Reja', val: appState.customPages.length, icon: 'fa-folder-plus', tab: 'pages' },
+        { label: 'Anëtarë & Mësues', val: appState.members.length, icon: 'fa-users', tab: 'members' },
+        { label: 'Mesazhe të Gjurmuara', val: appState.trackedMessages.length, icon: 'fa-inbox', tab: 'inbox' },
+        { label: 'Huazime Librash', val: appState.libraryLoans.length, icon: 'fa-book-bookmark', tab: 'loans' },
+        { label: 'Klasat Aktive', val: appState.classes.length, icon: 'fa-graduation-cap', tab: 'classes' }
+      ];
+
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <div>
+            <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Paneli Kryesor</h1>
+            <p class="text-xs text-walnut/80 mt-1">${esc(appState.settings.clubName)} • ${esc(appState.settings.schoolName)}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${stats.map(st => `
+              <div onclick="switchPortalTab('${st.tab}')" class="p-6 rounded-3xl bg-white border border-amberwood/20 editorial-shadow hover:border-amberwood transition cursor-pointer flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-walnut/75">${esc(st.label)}</p>
+                  <p class="font-serif font-bold text-3xl text-espresso mt-1">${st.val}</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-cream text-amberwood flex items-center justify-center text-lg">
+                  <i class="fa-solid ${st.icon}"></i>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // TAB: POSTS & ACTIVITIES MANAGER (5+ PHOTOS/VIDEOS & 3+ DOCUMENTS)
+    function renderPortalPostsManager() {
+      const editingPost = editingPostId ? appState.posts.find(p => p.id === editingPostId) : null;
+
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <div class="flex items-center justify-between">
+            <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">
+              ${editingPost ? 'Modifiko Publikimin' : 'Publikime & Aktivitete'}
+            </h1>
+            ${editingPost ? `<button onclick="cancelPostEdit()" class="px-4 py-2 rounded-xl bg-cream text-xs font-semibold cursor-pointer">Anulo Modifikimin</button>` : ''}
+          </div>
+
+          <form onsubmit="savePortalPost(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 sm:p-8 editorial-shadow space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Seksioni / Faqja *</label>
+                <select id="post-section" onchange="toggleBookFields()" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm">
+                  <option value="lajme" ${editingPost?.section === 'lajme' ? 'selected' : ''}>Lajme të shkollës</option>
+                  <option value="aktivitete" ${editingPost?.section === 'aktivitete' ? 'selected' : ''}>Aktivitete</option>
+                  <option value="biblioteka" ${editingPost?.section === 'biblioteka' ? 'selected' : ''}>Këndi i bibliotekës</option>
+                  <option value="kulture" ${editingPost?.section === 'kulture' ? 'selected' : ''}>Kulturë dhe art</option>
+                  <option value="shkence" ${editingPost?.section === 'shkence' ? 'selected' : ''}>Shkencë & teknologji</option>
+                  <option value="intervista" ${editingPost?.section === 'intervista' ? 'selected' : ''}>Intervista</option>
+                  ${appState.customPages.map(cp => `
+                    <option value="custom:${esc(cp.id)}" ${editingPost?.section === 'custom:' + cp.id ? 'selected' : ''}>Faqe: ${esc(cp.title)}</option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Nënkategoria (Opsionale)</label>
+                <input type="text" id="post-sub" value="${esc(editingPost?.subCategory || '')}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Titulli *</label>
+              <input type="text" id="post-title" required value="${esc(editingPost?.title || '')}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+            </div>
+
+            <div id="book-fields" class="${editingPost?.section === 'biblioteka' ? '' : 'hidden'} grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-cream border border-amberwood/25">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Autori i Librit</label>
+                <input type="text" id="post-book-author" value="${esc(editingPost?.bookAuthor || '')}" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amberwood/25 text-sm" />
+              </div>
+              <div class="flex items-center gap-2.5 pt-5">
+                <input type="checkbox" id="post-book-month" ${editingPost?.isBookOfMonth ? 'checked' : ''} class="w-4 h-4 accent-amberwood" />
+                <label for="post-book-month" class="text-xs font-bold text-espresso cursor-pointer">Shëno si "Libri i Muajit"</label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Autori i Publikimit</label>
+                <input type="text" id="post-author" value="${esc(editingPost?.author || portalSession.user.name)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Klasa (Opsionale)</label>
+                <select id="post-class" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm">
+                  <option value="">—</option>
+                  ${appState.classes.map(c => `<option value="${esc(c)}" ${editingPost?.authorClass === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Përmbledhje e Shkurtër</label>
+              <input type="text" id="post-summary" value="${esc(editingPost?.summary || '')}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Teksti i Plotë *</label>
+              <textarea id="post-content" rows="6" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm">${esc(editingPost?.content || '')}</textarea>
+            </div>
+
+            <!-- PHOTOS & VIDEOS UPLOADER -->
+            <div class="p-4 rounded-2xl bg-cream/70 border border-amberwood/25 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-espresso"><i class="fa-solid fa-images text-amberwood mr-1.5"></i>Foto & Video (${draftMedia.length})</label>
+                <input type="file" accept="image/*,video/*" multiple onchange="addDraftPostMedia(this.files)" class="text-xs" />
+              </div>
+              <div class="flex gap-2">
+                <input type="url" id="post-media-url" placeholder="Ose vendos link (URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-amberwood/25 text-xs" />
+                <button type="button" onclick="addDraftPostMediaUrl()" class="px-3.5 py-2 rounded-xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">Shto URL</button>
+              </div>
+              ${draftMedia.length > 0 ? `
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1">
+                  ${draftMedia.map((m, idx) => `
+                    <div class="relative h-16 rounded-xl overflow-hidden bg-espresso border border-amberwood/30">
+                      ${(m.type || '').startsWith('video/')
+                        ? `<div class="w-full h-full flex items-center justify-center text-goldleaf text-xs"><i class="fa-solid fa-video"></i></div>`
+                        : `<img src="${esc(m.url)}" class="w-full h-full object-cover" />`}
+                      <button type="button" onclick="removeDraftMedia(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-700 text-white text-[10px] flex items-center justify-center cursor-pointer">×</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- DOCUMENTS UPLOADER -->
+            <div class="p-4 rounded-2xl bg-cream/70 border border-amberwood/25 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-espresso"><i class="fa-solid fa-file-lines text-amberwood mr-1.5"></i>Dokumente (${draftDocs.length})</label>
+                <input type="file" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.xls,.xlsx" multiple onchange="addDraftPostDocs(this.files)" class="text-xs" />
+              </div>
+              ${draftDocs.length > 0 ? `
+                <div class="space-y-1.5">
+                  ${draftDocs.map((d, idx) => `
+                    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-amberwood/20 text-xs">
+                      <span class="truncate font-medium">${esc(d.name)}</span>
+                      <button type="button" onclick="removeDraftDoc(${idx})" class="text-red-700 font-bold ml-2 cursor-pointer">Hiq</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <button type="submit" class="px-7 py-3.5 rounded-2xl bg-espresso hover:bg-amberwood text-parchment font-semibold text-sm transition cursor-pointer shadow">
+              ${editingPost ? 'Ruaj Ndryshimet' : 'Publiko'}
+            </button>
+          </form>
+
+          <div class="space-y-3">
+            <h3 class="font-serif font-bold text-xl text-espresso">Publikimet Ekzistuese (${appState.posts.length})</h3>
+            ${appState.posts.length > 0 ? `
+              <div class="space-y-3">
+                ${[...appState.posts].reverse().map(p => `
+                  <div class="p-5 rounded-2xl bg-white border border-amberwood/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <span class="text-[11px] font-bold text-amberwood uppercase">${esc(getSectionLabel(p.section))}</span>
+                      <h4 class="font-serif font-bold text-lg text-espresso">${esc(p.title)}</h4>
+                      <p class="text-[11px] text-walnut/70">${esc(p.author)} • ${(p.media || []).length} media • ${(p.documents || []).length} dokumente</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button onclick="startEditPost('${esc(p.id)}')" class="px-3.5 py-2 rounded-xl bg-cream hover:bg-amberwood hover:text-white text-xs font-semibold transition cursor-pointer">Modifiko</button>
+                      <button onclick="deletePost('${esc(p.id)}')" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-700 hover:text-white text-red-700 text-xs font-semibold transition cursor-pointer">Fshi</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-newspaper', 'Nuk ka publikime ende.')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleBookFields() {
+      const sec = document.getElementById('post-section').value;
+      document.getElementById('book-fields').classList.toggle('hidden', sec !== 'biblioteka');
+    }
+
+    async function addDraftPostMedia(files) {
+      draftMedia.push(...(await readFilesAsDataUrls(files)));
+      renderFullScreenPortal();
+    }
+
+    function addDraftPostMediaUrl() {
+      const inp = document.getElementById('post-media-url');
+      if (!inp.value.trim()) return;
+      draftMedia.push({ id: uid('url'), name: 'Media', type: 'image/url', url: inp.value.trim() });
+      renderFullScreenPortal();
+    }
+
+    function removeDraftMedia(idx) {
+      draftMedia.splice(idx, 1);
+      renderFullScreenPortal();
+    }
+
+    async function addDraftPostDocs(files) {
+      draftDocs.push(...(await readFilesAsDataUrls(files)));
+      renderFullScreenPortal();
+    }
+
+    function removeDraftDoc(idx) {
+      draftDocs.splice(idx, 1);
+      renderFullScreenPortal();
+    }
+
+    function startEditPost(id) {
+      const p = appState.posts.find(x => x.id === id);
+      if (!p) return;
+      editingPostId = id;
+      draftMedia = [...(p.media || [])];
+      draftDocs = [...(p.documents || [])];
+      renderFullScreenPortal();
+    }
+
+    function cancelPostEdit() {
+      editingPostId = null;
+      draftMedia = [];
+      draftDocs = [];
+      renderFullScreenPortal();
+    }
+
+    function savePortalPost(e) {
+      e.preventDefault();
+      const section = document.getElementById('post-section').value;
+      const isBookOfMonth = section === 'biblioteka' && document.getElementById('post-book-month').checked;
+
+      if (isBookOfMonth) {
+        appState.posts.forEach(p => { if (p.section === 'biblioteka') p.isBookOfMonth = false; });
+      }
+
+      const payload = {
+        section,
+        subCategory: document.getElementById('post-sub').value.trim(),
+        title: document.getElementById('post-title').value.trim(),
+        bookAuthor: section === 'biblioteka' ? document.getElementById('post-book-author').value.trim() : '',
+        isBookOfMonth,
+        author: document.getElementById('post-author').value.trim() || portalSession.user.name,
+        authorClass: document.getElementById('post-class').value,
+        summary: document.getElementById('post-summary').value.trim(),
+        content: document.getElementById('post-content').value.trim(),
+        media: [...draftMedia],
+        documents: [...draftDocs]
+      };
+
+      if (editingPostId) {
+        const idx = appState.posts.findIndex(p => p.id === editingPostId);
+        if (idx !== -1) appState.posts[idx] = { ...appState.posts[idx], ...payload };
+        showToast('Publikimi u përditësua.', 'success');
+      } else {
+        appState.posts.push({ id: uid('post'), createdAt: new Date().toISOString(), ...payload });
+        showToast('Publikimi u shtua me sukses.', 'success');
+      }
+
+      editingPostId = null;
+      draftMedia = [];
+      draftDocs = [];
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    function deletePost(id) {
+      appState.posts = appState.posts.filter(p => p.id !== id);
+      saveState();
+      renderFullScreenPortal();
+      showToast('Publikimi u fshi.', 'info');
+    }
+
+    // TAB: FULL-SCALE CUSTOM PAGES MANAGER
+    function renderPortalPagesManager() {
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Krijo Faqe të Reja të Plota</h1>
+
+          <form onsubmit="createCustomPage(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 sm:p-8 editorial-shadow space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Titulli i Faqes *</label>
+                <input type="text" id="cp-title" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Etiketa e Banerit</label>
+                <input type="text" id="cp-badge" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Përshkrimi Kryesor</label>
+              <textarea id="cp-desc" rows="3" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Foto Baneri e Faqes</label>
+              <input type="file" id="cp-banner" accept="image/*" class="text-xs" />
+            </div>
+
+            <!-- MULTIPLE CONTENT BLOCKS -->
+            <div class="p-4 rounded-2xl bg-cream/70 border border-amberwood/25 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-espresso">Blloqe Teksti / Seksione brenda Faqes (${draftPageBlocks.length})</span>
+                <button type="button" onclick="addPageBlockDraft()" class="px-3 py-1.5 rounded-xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">+ Shto Bllok Teksti</button>
+              </div>
+              ${draftPageBlocks.map((b, idx) => `
+                <div class="p-3 rounded-xl bg-white border border-amberwood/20 space-y-2">
+                  <div class="flex justify-between">
+                    <input type="text" value="${esc(b.heading)}" onchange="draftPageBlocks[${idx}].heading=this.value" placeholder="Nëntitulli..." class="flex-1 px-3 py-1.5 rounded-lg bg-parchment text-xs font-bold" />
+                    <button type="button" onclick="draftPageBlocks.splice(${idx},1); renderFullScreenPortal();" class="text-red-700 text-xs font-bold ml-2 cursor-pointer">Hiq</button>
+                  </div>
+                  <textarea rows="2" onchange="draftPageBlocks[${idx}].body=this.value" placeholder="Përmbajtja..." class="w-full px-3 py-1.5 rounded-lg bg-parchment text-xs">${esc(b.body)}</textarea>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-cream/70 border border-amberwood/25 space-y-2">
+                <label class="block text-xs font-bold text-espresso">Foto & Video të Faqes (${draftPageMedia.length})</label>
+                <input type="file" accept="image/*,video/*" multiple onchange="addPageMedia(this.files)" class="text-xs" />
+              </div>
+              <div class="p-4 rounded-2xl bg-cream/70 border border-amberwood/25 space-y-2">
+                <label class="block text-xs font-bold text-espresso">Dokumente të Faqes (${draftPageDocs.length})</label>
+                <input type="file" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx" multiple onchange="addPageDocs(this.files)" class="text-xs" />
+              </div>
+            </div>
+
+            <button type="submit" class="px-7 py-3.5 rounded-2xl bg-espresso hover:bg-amberwood text-parchment font-semibold text-sm transition cursor-pointer">
+              Krijo Faqen
+            </button>
+          </form>
+
+          <div class="space-y-3">
+            <h3 class="font-serif font-bold text-xl text-espresso">Faqet e Krijuara (${appState.customPages.length})</h3>
+            ${appState.customPages.length > 0 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${appState.customPages.map(cp => `
+                  <div class="p-5 rounded-2xl bg-white border border-amberwood/20 flex items-center justify-between gap-3">
+                    <div>
+                      <h4 class="font-serif font-bold text-lg text-espresso">${esc(cp.title)}</h4>
+                      <p class="text-xs text-walnut/75">${(cp.blocks || []).length} blloqe • ${(cp.media || []).length} media • ${(cp.documents || []).length} dokumente</p>
+                    </div>
+                    <button onclick="deleteCustomPage('${esc(cp.id)}')" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-700 hover:text-white text-red-700 text-xs font-semibold cursor-pointer">Fshi</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-folder-plus', 'Nuk ka faqe të krijuara ende.')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addPageBlockDraft() {
+      draftPageBlocks.push({ heading: '', body: '' });
+      renderFullScreenPortal();
+    }
+
+    async function addPageMedia(files) {
+      draftPageMedia.push(...(await readFilesAsDataUrls(files)));
+      renderFullScreenPortal();
+    }
+
+    async function addPageDocs(files) {
+      draftPageDocs.push(...(await readFilesAsDataUrls(files)));
+      renderFullScreenPortal();
+    }
+
+    async function createCustomPage(e) {
+      e.preventDefault();
+      const bannerFiles = await readFilesAsDataUrls(document.getElementById('cp-banner').files);
+      appState.customPages.push({
+        id: uid('page'),
+        title: document.getElementById('cp-title').value.trim(),
+        badge: document.getElementById('cp-badge').value.trim(),
+        description: document.getElementById('cp-desc').value.trim(),
+        bannerUrl: bannerFiles[0]?.url || '',
+        blocks: draftPageBlocks.filter(b => b.heading.trim() || b.body.trim()),
+        media: [...draftPageMedia],
+        documents: [...draftPageDocs]
+      });
+      draftPageBlocks = [];
+      draftPageMedia = [];
+      draftPageDocs = [];
+      saveState();
+      renderFullScreenPortal();
+      showToast('Faqja e re u krijua.', 'success');
+    }
+
+    function deleteCustomPage(id) {
+      appState.customPages = appState.customPages.filter(p => p.id !== id);
+      saveState();
+      renderFullScreenPortal();
+      showToast('Faqja u fshi.', 'info');
+    }
+
+    // TAB: DESIGN, BANNER, LOGO & TEXTS (MODERATOR ONLY)
+    function renderPortalDesignManager() {
+      const s = appState.settings;
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Pamja, Baneri, Logo & Tekstet</h1>
+
+          <form onsubmit="saveSiteDesign(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 sm:p-8 editorial-shadow space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Emri i Klubit</label>
+                <input type="text" id="set-club" value="${esc(s.clubName)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Emri i Shkollës</label>
+                <input type="text" id="set-school" value="${esc(s.schoolName)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 p-5 rounded-2xl bg-cream/70 border border-amberwood/25">
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-espresso">Logo e Klubit</label>
+                <input type="file" id="set-logo-file" accept="image/*" class="text-xs" />
+                ${s.logoUrl ? `<button type="button" onclick="clearSettingImage('logoUrl')" class="text-xs text-red-700 font-semibold cursor-pointer">Hiq logon aktuale</button>` : ''}
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-espresso">Fotoja e Banerit Kryesor</label>
+                <input type="file" id="set-banner-file" accept="image/*" class="text-xs" />
+                <button type="button" onclick="resetHeroBannerDefault()" class="text-xs text-amberwood font-semibold cursor-pointer">Rikthe banerin e bibliotekës</button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Etiketa e Banerit</label>
+                <input type="text" id="set-badge" value="${esc(s.heroBadge)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Titulli Kryesor i Kryefaqes</label>
+                <input type="text" id="set-hero-title" value="${esc(s.heroTitle)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Nëntitulli i Kryefaqes</label>
+                <textarea id="set-hero-sub" rows="2" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm">${esc(s.heroSubtitle)}</textarea>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-cream space-y-4">
+              <h3 class="font-serif font-bold text-lg text-espresso">Rreth Klubit & Kontaktet</h3>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Kush Jemi</label>
+                <textarea id="set-mission" rows="4" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm">${esc(s.aboutMission)}</textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Orari i Mbledhjeve</label>
+                  <input type="text" id="set-schedule" value="${esc(s.aboutSchedule)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Vendndodhja</label>
+                  <input type="text" id="set-location" value="${esc(s.aboutLocation)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Email</label>
+                  <input type="text" id="set-email" value="${esc(s.contactEmail)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Telefon</label>
+                  <input type="text" id="set-phone" value="${esc(s.contactPhone)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-espresso mb-1">Adresa</label>
+                  <input type="text" id="set-address" value="${esc(s.contactAddress)}" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="px-7 py-3.5 rounded-2xl bg-espresso hover:bg-amberwood text-parchment font-semibold text-sm transition cursor-pointer shadow">
+              Ruaj Cilësimet
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function clearSettingImage(key) {
+      appState.settings[key] = '';
+      saveState();
+      renderFullScreenPortal();
+      showToast('Imazhi u hoq.', 'info');
+    }
+
+    function resetHeroBannerDefault() {
+      appState.settings.heroBannerUrl = DEFAULT_BOOKSHELF_SVG;
+      saveState();
+      renderFullScreenPortal();
+      showToast('Baneri i bibliotekës u rikthye.', 'success');
+    }
+
+    async function saveSiteDesign(e) {
+      e.preventDefault();
+      const logoFiles = await readFilesAsDataUrls(document.getElementById('set-logo-file').files);
+      const bannerFiles = await readFilesAsDataUrls(document.getElementById('set-banner-file').files);
+
+      appState.settings.clubName = document.getElementById('set-club').value.trim();
+      appState.settings.schoolName = document.getElementById('set-school').value.trim();
+      if (logoFiles[0]) appState.settings.logoUrl = logoFiles[0].url;
+      if (bannerFiles[0]) appState.settings.heroBannerUrl = bannerFiles[0].url;
+      appState.settings.heroBadge = document.getElementById('set-badge').value.trim();
+      appState.settings.heroTitle = document.getElementById('set-hero-title').value.trim();
+      appState.settings.heroSubtitle = document.getElementById('set-hero-sub').value.trim();
+      appState.settings.aboutMission = document.getElementById('set-mission').value.trim();
+      appState.settings.aboutSchedule = document.getElementById('set-schedule').value.trim();
+      appState.settings.aboutLocation = document.getElementById('set-location').value.trim();
+      appState.settings.contactEmail = document.getElementById('set-email').value.trim();
+      appState.settings.contactPhone = document.getElementById('set-phone').value.trim();
+      appState.settings.contactAddress = document.getElementById('set-address').value.trim();
+
+      saveState();
+      syncPublicBranding();
+      renderFullScreenPortal();
+      showToast('Ndryshimet u ruajtën.', 'success');
+    }
+
+    // TAB: MEMBERS, TEACHERS, LIBRARIANS & CUSTOM ROLES + DIGITAL CARDS
+    function renderPortalMembersManager() {
+      const randomCode = Math.floor(100000 + Math.random() * 900000);
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Regjistri i Anëtarëve, Mësuesve & Kartave</h1>
+
+          <form onsubmit="registerMember(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 sm:p-8 editorial-shadow space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Emri dhe Mbiemri *</label>
+                <input type="text" id="reg-name" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Lloji i Llogarisë *</label>
+                <select id="reg-acc-type" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm">
+                  <option value="student">Nxënës / Anëtar Redaksie</option>
+                  <option value="staff">Mësues / Drejtues i Bibliotekës (Administrim i plotë i përmbajtjes)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Roli (Zgjidh ose shkruaj një rol të ri) *</label>
+                <input type="text" id="reg-role" list="role-suggestions" required placeholder="Zgjidh ose shkruaj rolin..." class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+                <datalist id="role-suggestions">
+                  <option value="Mësues/e Mbikëqyrës/e"></option>
+                  <option value="Drejtues/e i Bibliotekës & Bibliotekar/e"></option>
+                  <option value="Kryeredaktor/e"></option>
+                  <option value="Redaktor/e"></option>
+                  <option value="Gazetar/e"></option>
+                  <option value="Dizajner/e"></option>
+                </datalist>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Klasa (për nxënësit)</label>
+                <select id="reg-class" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm">
+                  <option value="">—</option>
+                  ${appState.classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Kodi i Hyrjes në Portal *</label>
+                <input type="text" id="reg-code" value="${randomCode}" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm font-mono font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Foto Profili (për Kartën & Faqen)</label>
+                <input type="file" id="reg-photo" accept="image/*" class="text-xs pt-2" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Përshkrim i Shkurtër (Bio)</label>
+              <input type="text" id="reg-bio" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+            </div>
+
+            <button type="submit" class="px-7 py-3.5 rounded-2xl bg-espresso hover:bg-amberwood text-parchment font-semibold text-sm transition cursor-pointer">
+              Regjistro & Gjenero Kartën
+            </button>
+          </form>
+
+          <div class="space-y-3">
+            <h3 class="font-serif font-bold text-xl text-espresso">Anëtarët & Stafi i Regjistruar (${appState.members.length})</h3>
+            ${appState.members.length > 0 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${appState.members.map(m => `
+                  <div class="p-5 rounded-2xl bg-white border border-amberwood/20 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-12 h-12 rounded-xl bg-espresso text-goldleaf flex items-center justify-center font-serif font-bold overflow-hidden shrink-0">
+                        ${m.photoUrl ? `<img src="${esc(m.photoUrl)}" class="w-full h-full object-cover" />` : esc(m.name.charAt(0).toUpperCase())}
+                      </div>
+                      <div>
+                        <h4 class="font-bold text-sm text-espresso">${esc(m.name)}</h4>
+                        <p class="text-xs text-amberwood font-semibold">${esc(m.role)}${m.studentClass ? ' • ' + esc(m.studentClass) : ''}</p>
+                        <p class="text-[11px] font-mono text-walnut/80 mt-0.5">Kodi: <strong>${esc(m.code)}</strong> • Karta: <strong>${esc(m.cardNumber || '')}</strong></p>
+                      </div>
+                    </div>
+                    <button onclick="deleteMember('${esc(m.id)}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-700 hover:text-white text-red-700 text-xs font-semibold cursor-pointer">Hiq</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : renderCleanEmptyState('fa-users', 'Nuk ka anëtarë të regjistruar ende.')}
+          </div>
+        </div>
+      `;
+    }
+
+    async function registerMember(e) {
+      e.preventDefault();
+      const photos = await readFilesAsDataUrls(document.getElementById('reg-photo').files);
+      const roleText = document.getElementById('reg-role').value.trim();
+      const accType = document.getElementById('reg-acc-type').value;
+
+      appState.members.push({
+        id: uid('mem'),
+        cardNumber: generateCardNumber(),
+        accountType: accType,
+        name: document.getElementById('reg-name').value.trim(),
+        role: roleText,
+        studentClass: document.getElementById('reg-class').value,
+        code: document.getElementById('reg-code').value.trim(),
+        photoUrl: photos[0]?.url || '',
+        bio: document.getElementById('reg-bio').value.trim()
+      });
+      saveState();
+      renderFullScreenPortal();
+      showToast('Anëtari dhe Karta e Bibliotekës u regjistruan.', 'success');
+    }
+
+    function deleteMember(id) {
+      appState.members = appState.members.filter(m => m.id !== id);
+      saveState();
+      renderFullScreenPortal();
+      showToast('Anëtari u fshi.', 'info');
+    }
+
+    // TAB: LIBRARY LOANS MANAGER
+    function renderPortalLoansManager() {
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Huazimet e Librave në Bibliotekë</h1>
+
+          <form onsubmit="addLibraryLoan(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 editorial-shadow space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Nxënësi / Anëtari *</label>
+                <select id="loan-member" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm">
+                  <option value="">Zgjidh anëtarin...</option>
+                  ${appState.members.map(m => `<option value="${esc(m.id)}">${esc(m.name)} (${esc(m.cardNumber || '')})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Titulli i Librit *</label>
+                <input type="text" id="loan-book" required class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Data e Marrjes *</label>
+                <input type="text" id="loan-start" required placeholder="p.sh. 27 Nëntor 2026" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Afati i Kthimit *</label>
+                <input type="text" id="loan-due" required placeholder="p.sh. 11 Dhjetor 2026" class="w-full px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-2xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">Regjistro Huazimin</button>
+          </form>
+
+          <div class="space-y-3">
+            ${appState.libraryLoans.length > 0 ? appState.libraryLoans.map(l => `
+              <div class="p-4 rounded-2xl bg-white border border-amberwood/20 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-bold text-sm text-espresso">${esc(l.bookTitle)}</h4>
+                  <p class="text-xs text-walnut/80">${esc(l.memberName)} • Afati: ${esc(l.dueDate)}</p>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="toggleLoanReturned('${esc(l.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${l.returned ? 'bg-forest text-white' : 'bg-cream text-espresso'}">
+                    ${l.returned ? 'E kthyer' : 'Shëno të kthyer'}
+                  </button>
+                  <button onclick="deleteLoan('${esc(l.id)}')" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-semibold cursor-pointer">Fshi</button>
+                </div>
+              </div>
+            `).join('') : renderCleanEmptyState('fa-book-bookmark', 'Nuk ka huazime të regjistruara ende.')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addLibraryLoan(e) {
+      e.preventDefault();
+      const memId = document.getElementById('loan-member').value;
+      const mem = appState.members.find(m => m.id === memId);
+      if (!mem) return;
+      appState.libraryLoans.unshift({
+        id: uid('loan'),
+        memberId: mem.id,
+        memberName: mem.name,
+        bookTitle: document.getElementById('loan-book').value.trim(),
+        borrowDate: document.getElementById('loan-start').value.trim(),
+        dueDate: document.getElementById('loan-due').value.trim(),
+        returned: false
+      });
+      saveState();
+      renderFullScreenPortal();
+      showToast('Huazimi u regjistrua.', 'success');
+    }
+
+    function toggleLoanReturned(id) {
+      const l = appState.libraryLoans.find(x => x.id === id);
+      if (l) l.returned = !l.returned;
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    function deleteLoan(id) {
+      appState.libraryLoans = appState.libraryLoans.filter(x => x.id !== id);
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    // TAB: CLASSES MANAGER
+    function renderPortalClassesManager() {
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Menaxhimi i Klasave</h1>
+
+          <form onsubmit="addClassItem(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 editorial-shadow flex flex-col sm:flex-row gap-3">
+            <input type="text" id="new-class-name" required placeholder="p.sh. Klasa 5A ose Klasa 9B" class="flex-1 px-4 py-3 rounded-2xl bg-parchment border border-amberwood/25 text-sm" />
+            <button type="submit" class="px-6 py-3 rounded-2xl bg-espresso hover:bg-amberwood text-parchment font-semibold text-xs transition cursor-pointer">
+              Shto Klasë
+            </button>
+          </form>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            ${appState.classes.map((c, idx) => `
+              <div class="p-4 rounded-2xl bg-white border border-amberwood/20 flex items-center justify-between">
+                <span class="font-bold text-sm text-espresso">${esc(c)}</span>
+                <button onclick="removeClassItem(${idx})" class="text-red-700 hover:text-red-900 text-xs font-bold cursor-pointer">×</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addClassItem(e) {
+      e.preventDefault();
+      const val = document.getElementById('new-class-name').value.trim();
+      if (val && !appState.classes.includes(val)) {
+        appState.classes.push(val);
+        saveState();
+        renderFullScreenPortal();
+        showToast('Klasa u shtua.', 'success');
+      }
+    }
+
+    function removeClassItem(idx) {
+      appState.classes.splice(idx, 1);
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    // TAB: MULTI-QUESTION POLLS & QUIZZES MANAGER
+    function renderPortalPollsManager() {
+      if (draftPollQuestions.length === 0) {
+        draftPollQuestions.push({ question: '', optionsText: '' });
+      }
+      if (draftQuizQuestions.length === 0) {
+        draftQuizQuestions.push({ question: '', o0: '', o1: '', o2: '', o3: '', correctIndex: 0 });
+      }
+
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Sondazhe & Kuize me Shumë Pyetje</h1>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- CREATE MULTI-QUESTION POLL -->
+            <form onsubmit="createMultiPoll(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 editorial-shadow space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif font-bold text-xl text-espresso">Krijo Sondazh</h3>
+                <button type="button" onclick="draftPollQuestions.push({question:'',optionsText:''}); renderFullScreenPortal();" class="px-3 py-1.5 rounded-xl bg-cream text-espresso text-xs font-bold cursor-pointer">+ Shto Pyetje</button>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Titulli i Sondazhit *</label>
+                <input type="text" id="mpoll-title" required class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+
+              <div class="space-y-3">
+                ${draftPollQuestions.map((pq, idx) => `
+                  <div class="p-3.5 rounded-2xl bg-parchment border border-amberwood/20 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-amberwood">Pyetja ${idx + 1}</span>
+                      ${draftPollQuestions.length > 1 ? `<button type="button" onclick="draftPollQuestions.splice(${idx},1); renderFullScreenPortal();" class="text-xs text-red-700 font-bold cursor-pointer">Hiq</button>` : ''}
+                    </div>
+                    <input type="text" required value="${esc(pq.question)}" onchange="draftPollQuestions[${idx}].question=this.value" placeholder="Shkruaj pyetjen..." class="w-full px-3 py-2 rounded-xl bg-white border border-amberwood/25 text-xs" />
+                    <textarea rows="3" required onchange="draftPollQuestions[${idx}].optionsText=this.value" placeholder="Opsionet (një për rresht)..." class="w-full px-3 py-2 rounded-xl bg-white border border-amberwood/25 text-xs">${esc(pq.optionsText)}</textarea>
+                  </div>
+                `).join('')}
+              </div>
+
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">Publiko Sondazhin</button>
+            </form>
+
+            <!-- CREATE MULTI-QUESTION QUIZ -->
+            <form onsubmit="createMultiQuiz(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 editorial-shadow space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif font-bold text-xl text-espresso">Krijo Kuiz</h3>
+                <button type="button" onclick="draftQuizQuestions.push({question:'',o0:'',o1:'',o2:'',o3:'',correctIndex:0}); renderFullScreenPortal();" class="px-3 py-1.5 rounded-xl bg-cream text-espresso text-xs font-bold cursor-pointer">+ Shto Pyetje</button>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Titulli i Kuizit *</label>
+                <input type="text" id="mquiz-title" required class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+
+              <div class="space-y-3">
+                ${draftQuizQuestions.map((qq, idx) => `
+                  <div class="p-3.5 rounded-2xl bg-parchment border border-amberwood/20 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-amberwood">Pyetja ${idx + 1}</span>
+                      ${draftQuizQuestions.length > 1 ? `<button type="button" onclick="draftQuizQuestions.splice(${idx},1); renderFullScreenPortal();" class="text-xs text-red-700 font-bold cursor-pointer">Hiq</button>` : ''}
+                    </div>
+                    <input type="text" required value="${esc(qq.question)}" onchange="draftQuizQuestions[${idx}].question=this.value" placeholder="Shkruaj pyetjen..." class="w-full px-3 py-2 rounded-xl bg-white border border-amberwood/25 text-xs" />
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <input type="text" required value="${esc(qq.o0)}" onchange="draftQuizQuestions[${idx}].o0=this.value" placeholder="Alternativa A" class="px-2.5 py-1.5 rounded-lg bg-white border border-amberwood/25 text-xs" />
+                      <input type="text" required value="${esc(qq.o1)}" onchange="draftQuizQuestions[${idx}].o1=this.value" placeholder="Alternativa B" class="px-2.5 py-1.5 rounded-lg bg-white border border-amberwood/25 text-xs" />
+                      <input type="text" required value="${esc(qq.o2)}" onchange="draftQuizQuestions[${idx}].o2=this.value" placeholder="Alternativa C" class="px-2.5 py-1.5 rounded-lg bg-white border border-amberwood/25 text-xs" />
+                      <input type="text" required value="${esc(qq.o3)}" onchange="draftQuizQuestions[${idx}].o3=this.value" placeholder="Alternativa D" class="px-2.5 py-1.5 rounded-lg bg-white border border-amberwood/25 text-xs" />
+                    </div>
+                    <select onchange="draftQuizQuestions[${idx}].correctIndex=Number(this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-amberwood/25 text-xs">
+                      <option value="0" ${qq.correctIndex === 0 ? 'selected' : ''}>Përgjigjja e saktë: Alternativa A</option>
+                      <option value="1" ${qq.correctIndex === 1 ? 'selected' : ''}>Përgjigjja e saktë: Alternativa B</option>
+                      <option value="2" ${qq.correctIndex === 2 ? 'selected' : ''}>Përgjigjja e saktë: Alternativa C</option>
+                      <option value="3" ${qq.correctIndex === 3 ? 'selected' : ''}>Përgjigjja e saktë: Alternativa D</option>
+                    </select>
+                  </div>
+                `).join('')}
+              </div>
+
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">Publiko Kuizin</button>
+            </form>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${appState.polls.map(p => `
+              <div class="p-4 rounded-2xl bg-white border border-amberwood/20 flex items-center justify-between">
+                <span class="text-xs font-bold text-espresso">Sondazh: ${esc(p.title)} (${p.questions.length} pyetje)</span>
+                <button onclick="deletePoll('${esc(p.id)}')" class="text-xs text-red-700 font-bold cursor-pointer">Fshi</button>
+              </div>
+            `).join('')}
+            ${appState.quizzes.map(q => `
+              <div class="p-4 rounded-2xl bg-white border border-amberwood/20 flex items-center justify-between">
+                <span class="text-xs font-bold text-espresso">Kuiz: ${esc(q.title)} (${q.questions.length} pyetje)</span>
+                <button onclick="deleteQuiz('${esc(q.id)}')" class="text-xs text-red-700 font-bold cursor-pointer">Fshi</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function createMultiPoll(e) {
+      e.preventDefault();
+      const parsedQuestions = draftPollQuestions
+        .map(pq => ({
+          question: pq.question.trim(),
+          options: pq.optionsText.split('\n').map(s => s.trim()).filter(Boolean).map(text => ({ text, votes: 0 }))
+        }))
+        .filter(q => q.question && q.options.length >= 2);
+
+      if (parsedQuestions.length === 0) return;
+
+      appState.polls.unshift({
+        id: uid('poll'),
+        title: document.getElementById('mpoll-title').value.trim(),
+        questions: parsedQuestions
+      });
+      draftPollQuestions = [];
+      saveState();
+      renderFullScreenPortal();
+      showToast('Sondazhi u publikua.', 'success');
+    }
+
+    function deletePoll(id) {
+      appState.polls = appState.polls.filter(p => p.id !== id);
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    function createMultiQuiz(e) {
+      e.preventDefault();
+      const parsedQuestions = draftQuizQuestions
+        .map(qq => ({
+          question: qq.question.trim(),
+          options: [qq.o0.trim(), qq.o1.trim(), qq.o2.trim(), qq.o3.trim()],
+          correctIndex: Number(qq.correctIndex || 0)
+        }))
+        .filter(q => q.question);
+
+      if (parsedQuestions.length === 0) return;
+
+      appState.quizzes.unshift({
+        id: uid('quiz'),
+        title: document.getElementById('mquiz-title').value.trim(),
+        questions: parsedQuestions
+      });
+      draftQuizQuestions = [];
+      saveState();
+      renderFullScreenPortal();
+      showToast('Kuizi u publikua.', 'success');
+    }
+
+    function deleteQuiz(id) {
+      appState.quizzes = appState.quizzes.filter(q => q.id !== id);
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    // TAB: CALENDAR
+    function renderPortalCalendarManager() {
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Kalendari i Afateve</h1>
+
+          <form onsubmit="addCalendarEvent(event)" class="bg-white rounded-3xl border border-amberwood/20 p-6 editorial-shadow space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Data *</label>
+                <input type="text" id="cal-date" required placeholder="p.sh. 15 Dhjetor 2026" class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Titulli i Afatit *</label>
+                <input type="text" id="cal-title" required class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-amberwood/25 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Përshkrimi</label>
+              <input type="text" id="cal-desc" class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-amberwood/25 text-sm" />
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-2xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">Shto në Kalendar</button>
+          </form>
+
+          <div class="space-y-2.5">
+            ${appState.calendarEvents.map(ev => `
+              <div class="p-4 rounded-2xl bg-white border border-amberwood/20 flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-amberwood">${esc(ev.date)}</span>
+                  <h4 class="font-bold text-sm text-espresso">${esc(ev.title)}</h4>
+                </div>
+                <button onclick="deleteCalendarEvent('${esc(ev.id)}')" class="text-xs text-red-700 font-bold cursor-pointer">Fshi</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addCalendarEvent(e) {
+      e.preventDefault();
+      appState.calendarEvents.push({
+        id: uid('cal'),
+        date: document.getElementById('cal-date').value.trim(),
+        title: document.getElementById('cal-title').value.trim(),
+        description: document.getElementById('cal-desc').value.trim()
+      });
+      saveState();
+      renderFullScreenPortal();
+      showToast('Afati u shtua.', 'success');
+    }
+
+    function deleteCalendarEvent(id) {
+      appState.calendarEvents = appState.calendarEvents.filter(x => x.id !== id);
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    // TAB: TRACKED MESSAGES, SUBMISSIONS, REPLIES & STATUS MANAGEMENT
+    function renderPortalInboxManager() {
+      return `
+        <div class="space-y-8 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Mesazhet, Shkrimet & Përgjigjet</h1>
+
+          <section class="space-y-4">
+            ${appState.trackedMessages.length > 0 ? appState.trackedMessages.map(m => `
+              <div class="p-6 rounded-3xl bg-white border border-amberwood/20 editorial-shadow space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-3 py-1 rounded-full bg-espresso text-goldleaf font-mono text-xs font-bold">${esc(m.trackingCode)}</span>
+                      <span class="px-3 py-1 rounded-full bg-cream text-espresso text-xs font-bold">${esc(m.category)}</span>
+                      <span class="text-amberwood text-xs">${'★'.repeat(Number(m.stars || 5))}</span>
+                    </div>
+                    <h4 class="font-serif font-bold text-xl text-espresso mt-2">${esc(m.title)}</h4>
+                    <p class="text-xs text-walnut/80">
+                      ${m.anonymous ? 'Anonim' : esc(m.name)} • ${esc(m.role)}${m.studentClass ? ' • ' + esc(m.studentClass) : ''} • ${esc(formatDateSq(m.createdAt))}
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <select onchange="updateTrackedMessageStatus('${esc(m.id)}', this.value)" class="px-3 py-2 rounded-xl bg-parchment border border-amberwood/30 text-xs font-bold text-espresso cursor-pointer">
+                      <option value="Në pritje" ${m.status === 'Në pritje' ? 'selected' : ''}>Në pritje</option>
+                      <option value="Në shqyrtim" ${m.status === 'Në shqyrtim' ? 'selected' : ''}>Në shqyrtim</option>
+                      <option value="E miratuar" ${m.status === 'E miratuar' ? 'selected' : ''}>E miratuar</option>
+                      <option value="E zgjidhur" ${m.status === 'E zgjidhur' ? 'selected' : ''}>E zgjidhur</option>
+                      <option value="E refuzuar" ${m.status === 'E refuzuar' ? 'selected' : ''}>E refuzuar</option>
+                    </select>
+
+                    <button onclick="publishTrackedAsPost('${esc(m.id)}')" class="px-3.5 py-2 rounded-xl bg-forest text-white text-xs font-semibold cursor-pointer">
+                      Publiko në Revistë
+                    </button>
+
+                    <button onclick="togglePublicReview('${esc(m.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer ${m.approvedPublic ? 'bg-amberwood text-white' : 'bg-cream text-espresso'}">
+                      ${m.approvedPublic ? 'Vlerësim Publik' : 'Shfaq si Vlerësim'}
+                    </button>
+
+                    <button onclick="deleteTrackedMessage('${esc(m.id)}')" class="px-3 py-2 rounded-xl bg-red-50 text-red-700 text-xs font-semibold cursor-pointer">
+                      Fshi
+                    </button>
+                  </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-espresso/90 whitespace-pre-line bg-parchment/70 p-4 rounded-2xl">${esc(m.message)}</p>
+
+                <!-- REPLY FORM -->
+                <div class="pt-2 flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="reply-input-${esc(m.id)}" value="${esc(m.reply || '')}" placeholder="Shkruaj përgjigjen zyrtare që do të shfaqet me kodin e gjurmimit..." class="flex-1 px-4 py-2.5 rounded-2xl bg-parchment border border-amberwood/25 text-xs" />
+                  <button onclick="saveTrackedReply('${esc(m.id)}')" class="px-5 py-2.5 rounded-2xl bg-espresso hover:bg-amberwood text-parchment text-xs font-semibold transition cursor-pointer">
+                    Ruaj Përgjigjen
+                  </button>
+                </div>
+              </div>
+            `).join('') : renderCleanEmptyState('fa-inbox', 'Nuk ka mesazhe të dërguara ende.')}
+          </section>
+
+          <!-- DIRECT CONTACT MESSAGES -->
+          <section class="space-y-3">
+            <h3 class="font-serif font-bold text-xl text-espresso">Mesazhet e Kontaktit (${appState.contactMessages.length})</h3>
+            ${appState.contactMessages.length > 0 ? appState.contactMessages.map(m => `
+              <div class="p-5 rounded-2xl bg-white border border-amberwood/20 flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs font-bold text-espresso">${esc(m.name)} <span class="font-normal text-walnut">(${esc(m.email)})</span></p>
+                  <p class="text-xs text-espresso/90 mt-1">${esc(m.message)}</p>
+                </div>
+                <button onclick="deleteContactMsg('${esc(m.id)}')" class="text-xs text-red-700 font-bold cursor-pointer">Fshi</button>
+              </div>
+            `).join('') : renderCleanEmptyState('fa-envelope', 'Nuk ka mesazhe kontakti ende.')}
+          </section>
+        </div>
+      `;
+    }
+
+    function updateTrackedMessageStatus(id, status) {
+      const m = appState.trackedMessages.find(x => x.id === id);
+      if (m) m.status = status;
+      saveState();
+      renderFullScreenPortal();
+      showToast('Statusi u përditësua në: ' + status, 'success');
+    }
+
+    function saveTrackedReply(id) {
+      const m = appState.trackedMessages.find(x => x.id === id);
+      if (!m) return;
+      m.reply = document.getElementById('reply-input-' + id).value.trim();
+      if (m.status === 'Në pritje') m.status = 'E zgjidhur';
+      saveState();
+      renderFullScreenPortal();
+      showToast('Përgjigjja u ruajt.', 'success');
+    }
+
+    function publishTrackedAsPost(id) {
+      const m = appState.trackedMessages.find(x => x.id === id);
+      if (!m) return;
+      appState.posts.push({
+        id: uid('post'),
+        section: m.section || 'kulture',
+        title: m.title,
+        author: m.anonymous ? 'Anonim' : m.name,
+        authorClass: m.studentClass || '',
+        summary: m.message.slice(0, 140),
+        content: m.message,
+        media: m.media || [],
+        documents: m.documents || [],
+        createdAt: new Date().toISOString()
+      });
+      m.status = 'E miratuar';
+      saveState();
+      renderFullScreenPortal();
+      showToast('U publikua në revistë.', 'success');
+    }
+
+    function togglePublicReview(id) {
+      const m = appState.trackedMessages.find(x => x.id === id);
+      if (m) m.approvedPublic = !m.approvedPublic;
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    function deleteTrackedMessage(id) {
+      appState.trackedMessages = appState.trackedMessages.filter(x => x.id !== id);
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    function deleteContactMsg(id) {
+      appState.contactMessages = appState.contactMessages.filter(x => x.id !== id);
+      saveState();
+      renderFullScreenPortal();
+    }
+
+    // TAB: BACKUP JSON
+    function renderPortalBackupManager() {
+      return `
+        <div class="space-y-6 animate-slide-up">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">Kopje Rezervë (JSON)</h1>
+          <div class="bg-white rounded-3xl border border-amberwood/20 p-6 sm:p-8 editorial-shadow space-y-5">
+            <div class="flex flex-wrap gap-3">
+              <button onclick="exportStateJson()" class="px-6 py-3 rounded-2xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">
+                <i class="fa-solid fa-download mr-1.5 text-goldleaf"></i>Eksporto Të Dhënat
+              </button>
+              <label class="px-6 py-3 rounded-2xl bg-cream border border-amberwood/25 text-espresso text-xs font-semibold cursor-pointer">
+                <i class="fa-solid fa-upload mr-1.5 text-amberwood"></i>Importo Të Dhënat
+                <input type="file" accept=".json" onchange="importStateJson(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportStateJson() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pal-engjelli-revista-biblioteka.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importStateJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          appState = { ...structuredClone(DEFAULT_STATE), ...parsed };
+          saveState();
+          syncPublicBranding();
+          renderFullScreenPortal();
+          showToast('Të dhënat u rikthyen me sukses.', 'success');
+        } catch {
+          showToast('Skedari JSON nuk është i vlefshëm.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncPublicBranding();
+      renderPublicMain();
+    });
+  </script>
+</body>
+</html>
